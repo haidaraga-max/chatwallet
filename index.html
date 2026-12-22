@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff">
+    <title>smart notes · todo · wallet · chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f9fafc; --card-bg: #ffffff; --text-main: #1e2b3c;
+            --text-muted: #94a3b8; --text-soft: #5f6c80;
+            --border: #eef2f5; --border-soft: #e2e8f0; --border-focus: #3b82f6;
+            --accent: #3b82f6; --accent-dark: #2563eb; --accent-soft: #e8f0fe;
+            --accent-soft-border: #cbdffa; --hint-bg: #f0f7fe; --hint-border: #d3e4fd;
+            --input-bg: #f8fafd; --input-focus-bg: #ffffff; --scroll-thumb: #dbe1e9;
+            --empty-bg: #fafcff; --btn-text: #ffffff;
+            --shadow-color: rgba(0, 20, 30, 0.12);
+            --item-hover-shadow: rgba(0, 80, 150, 0.12);
+            --icon-color: #64748b; --icon-hover-bg: #f1f5f9;
+            --danger-bg: #fee2e2; --danger-text: #dc2626;
+            --preview-bg: #f1f8fe; --preview-text: #1e4b8a;
+            --thumb-bg: #f1f5f9; --date-color: #8a99ab;
+            --success: #16a34a; --success-bg: #dcfce7;
+            --wallet-bg: #f0fdf4; --wallet-accent: #16a34a; --wallet-border: #bbf7d0;
+            --chat-bubble-me: #3b82f6; --chat-bubble-other: #f1f5f9;
+            --chat-text-me: #ffffff; --chat-text-other: #1e2b3c;
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a; --card-bg: #1e293b; --text-main: #f1f5f9;
+            --text-muted: #94a3b8; --text-soft: #cbd5e1;
+            --border: #334155; --border-soft: #475569; --border-focus: #60a5fa;
+            --accent: #60a5fa; --accent-dark: #3b82f6; --accent-soft: #1e3a5f;
+            --accent-soft-border: #2d4a6f; --hint-bg: #1e3a5f; --hint-border: #2d4a6f;
+            --input-bg: #1e293b; --input-focus-bg: #263548; --scroll-thumb: #475569;
+            --empty-bg: #1a2536; --btn-text: #ffffff;
+            --shadow-color: rgba(0,0,0,0.5);
+            --item-hover-shadow: rgba(0,0,0,0.4);
+            --icon-color: #94a3b8; --icon-hover-bg: #334155;
+            --danger-bg: #4a1f1f; --danger-text: #f87171;
+            --preview-bg: #1e3a5f; --preview-text: #93c5fd;
+            --thumb-bg: #334155; --date-color: #7c8ba1;
+            --success: #4ade80; --success-bg: #14532d;
+            --wallet-bg: #1a2e1e; --wallet-accent: #4ade80; --wallet-border: #166534;
+            --chat-bubble-me: #3b82f6; --chat-bubble-other: #334155;
+            --chat-text-me: #ffffff; --chat-text-other: #f1f5f9;
+        }
+        [data-theme="gray"] {
+            --bg: #e8ecf1; --card-bg: #f1f5f9; --text-main: #1e2b3c;
+            --text-muted: #7a8699; --text-soft: #4b5a6f;
+            --border: #d0d9e4; --border-soft: #bcc7d6; --border-focus: #3b82f6;
+            --accent: #3b82f6; --accent-dark: #2563eb; --accent-soft: #d4e2f5;
+            --accent-soft-border: #aac4e8; --hint-bg: #dce8f6; --hint-border: #b8d0f0;
+            --input-bg: #e2e8f0; --input-focus-bg: #f1f5f9; --scroll-thumb: #b0bccd;
+            --empty-bg: #eaeff5; --btn-text: #ffffff;
+            --shadow-color: rgba(0,20,30,0.14);
+            --item-hover-shadow: rgba(0,80,150,0.14);
+            --icon-color: #5f6f84; --icon-hover-bg: #d0d9e4;
+            --danger-bg: #fde2e2; --danger-text: #dc2626;
+            --preview-bg: #dce8f6; --preview-text: #1e4b8a;
+            --thumb-bg: #d0d9e4; --date-color: #6f7d92;
+            --success: #16a34a; --success-bg: #dcfce7;
+            --wallet-bg: #e0f2e5; --wallet-accent: #15803d; --wallet-border: #86efac;
+            --chat-bubble-me: #3b82f6; --chat-bubble-other: #d0d9e4;
+            --chat-text-me: #ffffff; --chat-text-other: #1e2b3c;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif; -webkit-text-size-adjust:100%; }
+        html { touch-action: manipulation; background: var(--bg) !important; }
+        html, body { height:100%; overflow:hidden; touch-action:pan-y; background:var(--bg)!important; color:var(--text-main)!important; transition: background .25s, color .25s; }
+        body { display:flex; justify-content:center; align-items:center; padding:1rem; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+
+        /* AUTH */
+        .auth-screen { position:fixed; inset:0; background:var(--bg)!important; display:flex; align-items:center; justify-content:center; padding:1.5rem; z-index:2000; overflow-y:auto; }
+        .auth-screen.hidden { display:none; }
+        .auth-card { background:var(--card-bg)!important; border-radius:2rem; padding:2.2rem 2rem; max-width:400px; width:100%; box-shadow:0 20px 40px -12px var(--shadow-color); border:1px solid var(--border)!important; animation:popIn .3s ease; }
+        .auth-logo { display:flex; align-items:center; justify-content:center; gap:.7rem; margin-bottom:.4rem; }
+        .auth-logo i { font-size:2.2rem; color:var(--accent)!important; }
+        .auth-logo h1 { font-size:1.6rem; font-weight:700; color:var(--text-main)!important; letter-spacing:-.02em; }
+        .auth-subtitle { text-align:center; font-size:.85rem; color:var(--text-muted)!important; margin-bottom:1.8rem; }
+        .auth-tabs { display:flex; gap:.5rem; background:var(--input-bg)!important; padding:.25rem; border-radius:40px; margin-bottom:1.4rem; border:1px solid var(--border-soft)!important; }
+        .auth-tab { flex:1; background:transparent; border:none; padding:.6rem; border-radius:30px; font-size:.85rem; font-weight:500; color:var(--text-soft)!important; cursor:pointer; transition:all .2s; }
+        .auth-tab.active { background:var(--card-bg)!important; color:var(--text-main)!important; box-shadow:0 2px 8px rgba(0,0,0,.06); font-weight:600; }
+        .auth-field { margin-bottom:1rem; }
+        .auth-field label { display:block; font-size:.78rem; font-weight:600; color:var(--text-soft)!important; margin-bottom:.4rem; padding-left:.3rem; }
+        .auth-input-wrap { display:flex; align-items:center; gap:.6rem; background:var(--input-bg)!important; border-radius:14px; padding:0 1rem; border:1px solid var(--border-soft)!important; transition:border-color .2s, box-shadow .2s; }
+        .auth-input-wrap:focus-within { border-color:var(--accent)!important; box-shadow:0 0 0 3px rgba(59,130,246,.12); }
+        .auth-input-wrap i { color:var(--text-muted)!important; font-size:.9rem; }
+        .auth-input-wrap input { flex:1; border:none; background:transparent!important; padding:.85rem 0; font-size:.92rem; outline:none; color:var(--text-main)!important; min-width:0; -webkit-user-select:text; user-select:text; }
+        .auth-input-wrap input::placeholder { color:var(--text-muted)!important; }
+        .auth-toggle-eye { background:transparent; border:none; color:var(--text-muted)!important; cursor:pointer; font-size:.9rem; padding:.2rem; }
+        .auth-toggle-eye:hover { color:var(--accent)!important; }
+        .auth-error { background:var(--danger-bg)!important; color:var(--danger-text)!important; border-radius:10px; padding:.6rem .9rem; font-size:.8rem; margin-bottom:1rem; display:none; align-items:center; gap:.5rem; }
+        .auth-error.show { display:flex; }
+        .auth-submit { width:100%; background:var(--accent)!important; color:var(--btn-text)!important; border:1px solid var(--accent-dark)!important; padding:.9rem; border-radius:14px; font-size:.95rem; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:.5rem; transition:background .2s, transform .1s; margin-top:.5rem; }
+        .auth-submit:hover { background:var(--accent-dark)!important; }
+        .auth-submit:active { transform:scale(.98); }
+        .auth-hint { text-align:center; font-size:.72rem; color:var(--text-muted)!important; margin-top:1.2rem; line-height:1.5; }
+
+        /* APP */
+        .app-container { max-width:800px; width:100%; height:90vh; max-height:780px; background:var(--card-bg)!important; border-radius:2.5rem; box-shadow:0 20px 40px -12px var(--shadow-color), 0 8px 24px -6px rgba(0,0,0,.05); padding:1.8rem 2rem 1.5rem; border:1px solid var(--border)!important; display:flex; flex-direction:column; overflow:hidden; color:var(--text-main)!important; transition:background .25s, border-color .25s; }
+        .app-container.hidden { display:none; }
+        .header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.8rem; flex-shrink:0; gap:.5rem; }
+        .header-left { display:flex; align-items:center; gap:.75rem; min-width:0; flex-shrink:1; }
+        .header h1 { font-size:1.6rem; font-weight:600; letter-spacing:-.02em; color:var(--text-main)!important; display:flex; align-items:center; gap:.6rem; transition:color .25s; white-space:nowrap; }
+        .header h1 i { color:var(--accent)!important; font-size:1.7rem; }
+        .header-right { display:flex; align-items:center; gap:.4rem; position:relative; flex-shrink:0; }
+        .smart-badge { background:var(--accent-soft)!important; color:var(--accent-dark)!important; font-size:.75rem; font-weight:500; padding:.3rem .7rem; border-radius:30px; display:flex; align-items:center; gap:.35rem; border:1px solid var(--accent-soft-border)!important; transition:background .25s, color .25s; white-space:nowrap; }
+        .smart-badge i { font-size:.7rem; }
+        .theme-switcher { display:flex; gap:.2rem; background:var(--input-bg)!important; padding:.2rem; border-radius:30px; border:1px solid var(--border-soft)!important; transition:background .25s; flex-shrink:0; }
+        .theme-btn { background:transparent; border:none; width:28px; height:28px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.75rem; color:var(--text-soft)!important; transition:all .2s; flex-shrink:0; }
+        .theme-btn:hover { background:var(--icon-hover-bg)!important; }
+        .theme-btn.active { background:var(--card-bg)!important; color:var(--accent)!important; box-shadow:0 1px 4px rgba(0,0,0,.1); border:1px solid var(--border-soft); }
+        .data-menu-btn { background:var(--input-bg)!important; border:1px solid var(--border-soft)!important; color:var(--text-soft)!important; width:34px; height:34px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.9rem; transition:all .2s; flex-shrink:0; }
+        .data-menu-btn:hover { background:var(--icon-hover-bg)!important; color:var(--accent)!important; }
+
+        /* USER BADGE */
+        .user-badge { display:flex; align-items:center; gap:.4rem; background:var(--input-bg)!important; border:1px solid var(--border-soft)!important; border-radius:30px; padding:.25rem .7rem .25rem .3rem; font-size:.78rem; color:var(--text-soft)!important; max-width:160px; cursor:pointer; transition:background .15s; flex-shrink:0; height:34px; }
+        .user-badge:hover { background:var(--icon-hover-bg)!important; }
+        .user-avatar { width:26px; height:26px; border-radius:50%; background:var(--accent)!important; color:#fff!important; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; flex-shrink:0; text-transform:uppercase; }
+        .user-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
+
+        /* ID LIST */
+        .id-list { position:absolute; top:calc(100% + .5rem); right:0; min-width:240px; background:var(--card-bg)!important; border-radius:16px; box-shadow:0 16px 32px -8px rgba(0,0,0,.25); border:1px solid var(--border)!important; padding:.5rem; z-index:1500; display:none; animation:popIn .15s ease; }
+        .id-list.show { display:block; }
+        .id-list-header { padding:.5rem .7rem .6rem; border-bottom:1px solid var(--border)!important; margin-bottom:.3rem; }
+        .id-list-label { font-size:.65rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted)!important; }
+        .id-list-user { font-size:.9rem; font-weight:600; color:var(--text-main)!important; margin-top:.2rem; display:flex; align-items:center; gap:.4rem; }
+        .id-list-user i { color:var(--accent)!important; font-size:.8rem; }
+        .id-list-item { display:flex; align-items:center; gap:.7rem; width:100%; background:transparent; border:none; padding:.7rem; border-radius:10px; cursor:pointer; color:var(--text-main)!important; font-size:.85rem; font-weight:500; text-align:left; transition:background .15s; }
+        .id-list-item:hover { background:var(--icon-hover-bg)!important; }
+        .id-list-item i { width:1.3rem; text-align:center; color:var(--accent)!important; font-size:.85rem; }
+        .id-list-item.danger i { color:var(--danger-text)!important; }
+        .id-list-item.danger { color:var(--danger-text)!important; }
+
+        /* DATA MENU */
+        .data-menu { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.4); backdrop-filter:blur(2px); display:none; align-items:flex-start; justify-content:center; z-index:1050; padding:6rem 1rem 1rem; }
+        .data-menu.show { display:flex; }
+        .data-menu-panel { background:var(--card-bg)!important; border-radius:20px; padding:.6rem; max-width:320px; width:100%; box-shadow:0 20px 40px rgba(0,0,0,.2); border:1px solid var(--border)!important; animation:popIn .2s ease; }
+        .data-menu-title { font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted)!important; padding:.4rem .8rem .5rem; }
+        .data-menu-item { display:flex; align-items:center; gap:.8rem; width:100%; background:transparent; border:none; padding:.8rem; border-radius:12px; cursor:pointer; color:var(--text-main)!important; font-size:.9rem; font-weight:500; text-align:left; transition:background .15s; }
+        .data-menu-item:hover { background:var(--icon-hover-bg)!important; }
+        .data-menu-item i { width:1.5rem; text-align:center; color:var(--accent)!important; font-size:.95rem; }
+        .data-menu-item .item-desc { display:block; font-size:.72rem; font-weight:400; color:var(--text-muted)!important; margin-top:.15rem; }
+
+        /* tabs */
+        .tabs { display:flex; gap:.4rem; margin-bottom:1rem; background:var(--input-bg)!important; padding:.3rem; border-radius:60px; border:1px solid var(--border)!important; flex-shrink:0; transition:background .25s; width:100%; }
+        .tab-btn { flex:1 1 0; min-width:0; background:transparent; border:none; padding:.6rem .3rem; border-radius:40px; font-size:.9rem; font-weight:500; color:var(--text-soft)!important; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:.4rem; transition:all .2s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .tab-btn i { font-size:.95rem; flex-shrink:0; }
+        .tab-btn span.tab-label { overflow:hidden; text-overflow:ellipsis; }
+        .tab-btn.active { background:var(--card-bg)!important; color:var(--text-main)!important; box-shadow:0 2px 10px rgba(0,0,0,.06); border:1px solid var(--border-soft)!important; font-weight:600; }
+        .tab-btn.active i { color:var(--accent)!important; }
+        .tab-btn:hover:not(.active) { color:var(--text-main)!important; background:var(--icon-hover-bg)!important; }
+
+        .panel { display:none; flex-direction:column; flex:1; min-height:0; overflow:hidden; animation:fadeIn .2s ease; }
+        .panel.active { display:flex; }
+        @keyframes fadeIn { from { opacity:.6; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes popIn { from { opacity:0; transform:scale(.92); } to { opacity:1; transform:scale(1); } }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; color: var(--danger-text) !important; }
+            100% { opacity: 1; }
+        }
+
+        .input-group { display:flex; align-items:flex-end; gap:.5rem; margin-bottom:.6rem; background:var(--input-bg)!important; border-radius:22px; padding:.35rem .35rem .35rem 1rem; border:1px solid var(--border-soft)!important; transition:border-color .2s, box-shadow .2s, background .25s; flex-shrink:0; }
+        .input-group:focus-within { border-color:var(--border-focus)!important; box-shadow:0 0 0 3px rgba(59,130,246,.12); background:var(--input-focus-bg)!important; }
+        .input-group textarea { flex:1; border:none; background:transparent!important; padding:.7rem 0; font-size:.95rem; outline:none; color:var(--text-main)!important; min-width:0; -webkit-user-select:text; user-select:text; resize:none; line-height:1.4; max-height:120px; overflow-y:auto; font-family:inherit; }
+        .input-group textarea::placeholder { color:var(--text-muted)!important; }
+        .input-actions { display:flex; align-items:center; gap:.3rem; flex-shrink:0; padding-bottom:.15rem; }
+        .attach-btn { background:transparent; border:none; color:var(--icon-color)!important; font-size:1.1rem; cursor:pointer; padding:.45rem .5rem; display:flex; align-items:center; transition:color .2s; border-radius:50%; }
+        .attach-btn:hover { color:var(--accent)!important; background:var(--icon-hover-bg)!important; }
+        .attach-btn i { pointer-events:none; }
+        .add-btn { background:var(--accent)!important; border:none; color:var(--btn-text)!important; font-weight:500; font-size:.9rem; padding:.55rem 1.2rem; border-radius:40px; cursor:pointer; display:flex; align-items:center; gap:.4rem; transition:background .2s, transform .1s; white-space:nowrap; border:1px solid var(--accent-dark)!important; box-shadow:0 2px 4px rgba(37,99,235,.15); }
+        .add-btn:hover { background:var(--accent-dark)!important; }
+        .add-btn:active { transform:scale(.97); }
+
+        .search-group { display:flex; align-items:center; gap:.6rem; margin-bottom:.8rem; background:var(--input-bg)!important; border-radius:40px; padding:.35rem 1rem; border:1px solid var(--border-soft)!important; flex-shrink:0; transition:border-color .2s, box-shadow .2s, background .25s; }
+        .search-group:focus-within { border-color:var(--border-focus)!important; box-shadow:0 0 0 3px rgba(59,130,246,.12); background:var(--input-focus-bg)!important; }
+        .search-group i { color:var(--text-muted)!important; font-size:.85rem; }
+        .search-group input { flex:1; border:none; background:transparent!important; padding:.4rem 0; font-size:.88rem; outline:none; color:var(--text-main)!important; min-width:0; -webkit-user-select:text; user-select:text; }
+        .search-group input::placeholder { color:var(--text-muted)!important; }
+        .search-clear { background:transparent; border:none; color:var(--text-muted)!important; cursor:pointer; font-size:.85rem; display:flex; align-items:center; padding:0 .2rem; }
+        .search-clear:hover { color:var(--danger-text)!important; }
+
+        .list-container { display:flex; flex-direction:column; gap:.7rem; overflow-y:auto; flex:1; min-height:0; padding-right:.3rem; padding-bottom:.3rem; -webkit-overflow-scrolling:touch; }
+        .list-container::-webkit-scrollbar { width:5px; }
+        .list-container::-webkit-scrollbar-thumb { background:var(--scroll-thumb)!important; border-radius:20px; }
+
+        .item-card { background:var(--card-bg)!important; border:1px solid var(--border)!important; border-radius:18px; padding:.85rem 1rem; display:flex; align-items:flex-start; gap:.8rem; transition:all .2s; box-shadow:0 2px 6px rgba(0,0,0,.01); flex-shrink:0; }
+        .item-card:hover { border-color:var(--accent-soft-border)!important; box-shadow:0 6px 14px -6px var(--item-hover-shadow); }
+        .item-check { margin-top:.2rem; }
+        .item-check input[type="checkbox"] { width:1.25rem; height:1.25rem; accent-color:var(--accent)!important; cursor:pointer; border-radius:6px; }
+        .item-content { flex:1; min-width:0; word-break:break-word; }
+        .item-text { font-size:.95rem; font-weight:500; color:var(--text-main)!important; line-height:1.4; transition:color .2s; white-space:pre-wrap; }
+        .item-text.completed { text-decoration:line-through; color:var(--text-muted)!important; }
+        .item-meta { display:flex; align-items:center; gap:.6rem; margin-top:.4rem; flex-wrap:wrap; }
+        .item-date { display:inline-flex; align-items:center; gap:.25rem; font-size:.7rem; color:var(--date-color)!important; font-weight:400; white-space:nowrap; }
+        .item-date i { font-size:.6rem; }
+        .item-date.blink-alert { animation: blink 1.5s infinite; font-weight: 600; }
+        .item-image-thumb { width:40px; height:40px; border-radius:10px; object-fit:cover; border:1px solid var(--border-soft)!important; background:var(--thumb-bg)!important; cursor:pointer; transition:transform .15s; }
+        .item-image-thumb:hover { transform:scale(1.05); }
+        .item-actions { display:flex; gap:.2rem; margin-left:auto; opacity:.5; transition:opacity .2s; }
+        .item-card:hover .item-actions { opacity:1; }
+        .icon-btn { background:transparent; border:none; color:var(--icon-color)!important; cursor:pointer; font-size:.85rem; padding:.25rem; border-radius:8px; transition:background .15s, color .15s; display:flex; align-items:center; justify-content:center; width:28px; height:28px; }
+        .icon-btn:hover { background:var(--icon-hover-bg)!important; color:var(--text-main)!important; }
+        .icon-btn.edit:hover { background:var(--accent-soft)!important; color:var(--accent-dark)!important; }
+        .icon-btn.delete:hover { background:var(--danger-bg)!important; color:var(--danger-text)!important; }
+
+        /* WALLET */
+        .wallet-panel { display:none; flex-direction:column; flex:1; min-height:0; overflow:hidden; animation:fadeIn .2s ease; }
+        .wallet-panel.active { display:flex; }
+        .wallet-balance-card { background:var(--wallet-bg)!important; border:1px solid var(--wallet-border)!important; border-radius:20px; padding:1.2rem 1.5rem; margin-bottom:1rem; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; }
+        .wallet-balance-label { font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--wallet-accent)!important; margin-bottom:.3rem; }
+        .wallet-balance-amount { font-size:2rem; font-weight:700; color:var(--text-main)!important; letter-spacing:-.03em; }
+        .wallet-balance-amount span { font-size:1rem; font-weight:500; color:var(--text-soft)!important; }
+        .wallet-icon-big { font-size:2.5rem; color:var(--wallet-accent)!important; opacity:.7; }
+
+        .wallet-add-row { display:flex; gap:.5rem; margin-bottom:.8rem; flex-shrink:0; flex-wrap:wrap; }
+        .wallet-add-row input { flex:1 1 120px; border:1px solid var(--border-soft)!important; background:var(--input-bg)!important; border-radius:14px; padding:.7rem 1rem; font-size:.9rem; outline:none; color:var(--text-main)!important; min-width:0; -webkit-user-select:text; user-select:text; }
+        .wallet-add-row input:focus { border-color:var(--accent)!important; box-shadow:0 0 0 3px rgba(59,130,246,.12); }
+        .wallet-add-row input::placeholder { color:var(--text-muted)!important; }
+        .wallet-add-row input#walletAmount { flex:0 1 110px; }
+        .wallet-add-btn { background:var(--wallet-accent)!important; border:none; color:#fff!important; font-weight:600; font-size:.88rem; padding:.7rem 1.3rem; border-radius:14px; cursor:pointer; display:flex; align-items:center; gap:.4rem; transition:filter .15s, transform .1s; white-space:nowrap; border:1px solid var(--wallet-accent)!important; flex-shrink:0; }
+        .wallet-add-btn:hover { filter:brightness(1.1); }
+        .wallet-add-btn:active { transform:scale(.97); }
+
+        .wallet-type-row { display:flex; gap:.5rem; margin-bottom:.8rem; flex-shrink:0; }
+        .wallet-tx-type-btn { flex:1; padding:.5rem; border-radius:12px; border:1px solid var(--border-soft)!important; background:var(--card-bg)!important; color:var(--text-soft)!important; font-size:.8rem; font-weight:500; cursor:pointer; transition:all .15s; display:flex; align-items:center; justify-content:center; gap:.4rem; }
+        .wallet-tx-type-btn:hover { background:var(--icon-hover-bg)!important; }
+
+        .wallet-tx-list { display:flex; flex-direction:column; gap:.5rem; overflow-y:auto; flex:1; min-height:0; padding-right:.3rem; }
+        .wallet-tx-list::-webkit-scrollbar { width:5px; }
+        .wallet-tx-list::-webkit-scrollbar-thumb { background:var(--scroll-thumb)!important; border-radius:20px; }
+        .wallet-tx { display:flex; align-items:center; gap:.7rem; background:var(--card-bg)!important; border:1px solid var(--border)!important; border-radius:14px; padding:.7rem 1rem; flex-shrink:0; transition:box-shadow .15s; }
+        .wallet-tx:hover { box-shadow:0 4px 10px -4px var(--item-hover-shadow); }
+        .wallet-tx-icon { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0; }
+        .wallet-tx-icon.income { background:var(--success-bg)!important; color:var(--success)!important; }
+        .wallet-tx-icon.expense { background:var(--danger-bg)!important; color:var(--danger-text)!important; }
+        .wallet-tx-body { flex:1; min-width:0; }
+        .wallet-tx-desc { font-size:.88rem; font-weight:500; color:var(--text-main)!important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .wallet-tx-date { font-size:.68rem; color:var(--date-color)!important; margin-top:.15rem; }
+        .wallet-tx-amount { font-size:.95rem; font-weight:700; white-space:nowrap; }
+        .wallet-tx-amount.income { color:var(--success)!important; }
+        .wallet-tx-amount.expense { color:var(--danger-text)!important; }
+        .wallet-tx-del { background:transparent; border:none; color:var(--icon-color)!important; cursor:pointer; font-size:.8rem; padding:.3rem; border-radius:8px; display:flex; align-items:center; flex-shrink:0; }
+        .wallet-tx-del:hover { background:var(--danger-bg)!important; color:var(--danger-text)!important; }
+        .wallet-empty { text-align:center; padding:2rem 1rem; color:var(--text-muted)!important; font-size:.9rem; background:var(--empty-bg)!important; border-radius:20px; border:1px dashed var(--scroll-thumb)!important; display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+
+        /* CHAT */
+        .chat-panel { display:none; flex-direction:column; flex:1; min-height:0; overflow:hidden; animation:fadeIn .2s ease; }
+        .chat-panel.active { display:flex; }
+        
+        .chat-header-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:.5rem; flex-shrink:0; }
+        .chat-target-badge { background:var(--accent-soft); color:var(--accent-dark); padding:.3rem .6rem; border-radius:12px; font-size:.75rem; font-weight:600; display:flex; align-items:center; gap:.4rem; }
+        .chat-target-badge button { background:transparent; border:none; color:var(--accent-dark); cursor:pointer; padding:0; font-size:.85rem; }
+        
+        .chat-online-bar { display:flex; align-items:center; gap:.5rem; background:var(--input-bg)!important; border:1px solid var(--border-soft)!important; padding:.4rem .6rem; border-radius:14px; margin-bottom:.5rem; flex-shrink:0; overflow-x:auto; white-space:nowrap; }
+        .chat-online-bar::-webkit-scrollbar { display:none; }
+        .chat-online-label { font-size:.7rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; padding-right:.4rem; border-right:1px solid var(--border-soft); }
+        .online-user-pill { background:var(--card-bg); border:1px solid var(--border-soft); border-radius:20px; padding:.25rem .6rem; font-size:.75rem; font-weight:500; color:var(--text-main); display:flex; align-items:center; gap:.3rem; cursor:pointer; transition:all .15s; }
+        .online-user-pill:hover { background:var(--accent-soft); border-color:var(--accent-soft-border); color:var(--accent-dark); }
+        .online-user-pill.active { background:var(--accent); border-color:var(--accent-dark); color:#fff; }
+        .online-user-pill .dot { width:6px; height:6px; border-radius:50%; background:var(--success); }
+
+        .chat-status { display:flex; align-items:center; gap:.5rem; padding:.5rem .9rem; background:var(--input-bg)!important; border:1px solid var(--border-soft)!important; border-radius:14px; font-size:.75rem; color:var(--text-soft)!important; margin-bottom:.7rem; flex-shrink:0; }
+        .chat-status .dot { width:8px; height:8px; border-radius:50%; background:var(--text-muted); flex-shrink:0; }
+        .chat-status .dot.online { background:var(--success); box-shadow:0 0 0 3px var(--success-bg); }
+        .chat-status .dot.offline { background:var(--danger-text); }
+        .chat-status input { flex:1; border:none; background:transparent!important; font-size:.75rem; color:var(--text-main)!important; outline:none; min-width:0; }
+        .chat-status input::placeholder { color:var(--text-muted)!important; }
+        .chat-status button { background:var(--accent)!important; border:none; color:#fff!important; font-size:.7rem; font-weight:600; padding:.3rem .7rem; border-radius:10px; cursor:pointer; flex-shrink:0; }
+
+        .saved-servers-list { display:none; flex-direction:column; gap:.3rem; margin-bottom:.6rem; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:.4rem; }
+        .saved-servers-list.show { display:flex; }
+        .saved-server-item { padding:.4rem .6rem; border-radius:8px; font-size:.75rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; background:var(--input-bg); color:var(--text-main); }
+        .saved-server-item:hover { background:var(--icon-hover-bg); }
+        .saved-server-item .del-srv { color:var(--danger-text); background:transparent; border:none; cursor:pointer; }
+
+        .chat-messages { display:flex; flex-direction:column; gap:.5rem; overflow-y:auto; flex:1; min-height:0; padding:.5rem .3rem .5rem 0; -webkit-overflow-scrolling:touch; }
+        .chat-messages::-webkit-scrollbar { width:5px; }
+        .chat-messages::-webkit-scrollbar-thumb { background:var(--scroll-thumb)!important; border-radius:20px; }
+        .chat-msg { display:flex; flex-direction:column; max-width:80%; flex-shrink:0; animation:popIn .15s ease; }
+        .chat-msg.me { align-self:flex-end; align-items:flex-end; }
+        .chat-msg.other { align-self:flex-start; align-items:flex-start; }
+        .chat-bubble { padding:.6rem .9rem; border-radius:18px; font-size:.9rem; line-height:1.4; word-break:break-word; white-space:pre-wrap; }
+        .chat-bubble img { max-width: 100%; border-radius: 10px; margin-top: .4rem; cursor: pointer; border: 1px solid rgba(0,0,0,0.1); }
+        .chat-msg.me .chat-bubble { background:var(--chat-bubble-me)!important; color:var(--chat-text-me)!important; border-bottom-right-radius:6px; }
+        .chat-msg.other .chat-bubble { background:var(--chat-bubble-other)!important; color:var(--chat-text-other)!important; border-bottom-left-radius:6px; }
+        .chat-meta { font-size:.65rem; color:var(--text-muted)!important; margin-top:.15rem; padding:0 .3rem; }
+        
+        .chat-input-row { display:flex; align-items:center; gap:.5rem; margin-top:.7rem; background:var(--input-bg)!important; border-radius:22px; padding:.3rem .3rem .3rem .6rem; border:1px solid var(--border-soft)!important; flex-shrink:0; transition:border-color .2s, box-shadow .2s, opacity .2s; }
+        .chat-input-row:focus-within { border-color:var(--border-focus)!important; box-shadow:0 0 0 3px rgba(59,130,246,.12); }
+        .chat-input-row.disabled { opacity: 0.5; pointer-events: none; }
+        .chat-input-row input { flex:1; border:none; background:transparent!important; padding:.55rem 0; font-size:.9rem; outline:none; color:var(--text-main)!important; min-width:0; -webkit-user-select:text; user-select:text; }
+        .chat-input-row input::placeholder { color:var(--text-muted)!important; }
+        .chat-send-btn { background:var(--accent)!important; border:none; color:#fff!important; font-weight:500; font-size:.85rem; padding:.5rem 1rem; border-radius:40px; cursor:pointer; display:flex; align-items:center; gap:.35rem; flex-shrink:0; transition:background .15s, transform .1s; }
+        .chat-send-btn:hover { background:var(--accent-dark)!important; }
+        .chat-send-btn:active { transform:scale(.95); }
+        .chat-empty { text-align:center; padding:2rem 1rem; color:var(--text-muted)!important; font-size:.9rem; background:var(--empty-bg)!important; border-radius:20px; border:1px dashed var(--scroll-thumb)!important; display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+
+        /* EDIT MODE INSIDE CARD */
+        .item-card.editing { flex-direction:column; align-items:stretch; gap:.5rem; border-color:var(--accent)!important; box-shadow:0 0 0 3px rgba(59,130,246,.12); }
+        .edit-textarea {
+            width:100%; border:1px solid var(--border-soft)!important; background:var(--input-bg)!important;
+            border-radius:12px; padding:.65rem .8rem; font-size:.95rem; color:var(--text-main)!important;
+            resize:vertical; min-height:60px; max-height:180px; outline:none; font-family:inherit;
+            line-height:1.4; -webkit-user-select:text; user-select:text;
+        }
+        .edit-textarea:focus { border-color:var(--accent)!important; box-shadow:0 0 0 3px rgba(59,130,246,.12); }
+        .edit-attachment-row { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+        .edit-attach-btn {
+            display:inline-flex; align-items:center; gap:.4rem;
+            background:var(--input-bg)!important; border:1px solid var(--border-soft)!important;
+            color:var(--text-soft)!important; font-size:.78rem; font-weight:500;
+            padding:.4rem .7rem; border-radius:20px; cursor:pointer; transition:all .15s;
+        }
+        .edit-attach-btn:hover { background:var(--icon-hover-bg)!important; color:var(--accent)!important; }
+        .edit-attach-preview {
+            display:flex; align-items:center; gap:.5rem;
+            background:var(--preview-bg)!important; border:1px solid var(--accent-soft-border)!important;
+            border-radius:20px; padding:.3rem .5rem;
+        }
+        .edit-attach-preview img { width:32px; height:32px; border-radius:8px; object-fit:cover; }
+        .edit-attach-remove {
+            background:transparent; border:none; color:var(--icon-color)!important;
+            cursor:pointer; font-size:.85rem; display:flex; align-items:center; padding:0 .15rem;
+        }
+        .edit-attach-remove:hover { color:var(--danger-text)!important; }
+        .edit-actions { display:flex; gap:.5rem; justify-content:flex-end; margin-top:.2rem; }
+        .edit-btn-cancel {
+            background:var(--input-bg)!important; border:1px solid var(--border-soft)!important;
+            color:var(--text-main)!important; font-size:.82rem; font-weight:500;
+            padding:.5rem 1rem; border-radius:20px; cursor:pointer; display:flex; align-items:center; gap:.35rem;
+            transition:background .15s;
+        }
+        .edit-btn-cancel:hover { background:var(--icon-hover-bg)!important; }
+        .edit-btn-save {
+            background:var(--accent)!important; border:1px solid var(--accent-dark)!important;
+            color:var(--btn-text)!important; font-size:.82rem; font-weight:600;
+            padding:.5rem 1.1rem; border-radius:20px; cursor:pointer; display:flex; align-items:center; gap:.35rem;
+            transition:background .15s;
+        }
+        .edit-btn-save:hover { background:var(--accent-dark)!important; }
+
+        .empty-state { text-align:center; padding:2rem 1rem; color:var(--text-muted)!important; font-size:.9rem; background:var(--empty-bg)!important; border-radius:20px; border:1px dashed var(--scroll-thumb)!important; display:flex; flex-direction:column; align-items:center; gap:.6rem; transition:background .25s; }
+        .empty-state i { font-size:1.8rem; color:var(--scroll-thumb)!important; }
+        .no-results { text-align:center; padding:1.5rem; color:var(--text-muted)!important; font-size:.9rem; }
+
+        .attachment-preview { display:flex; align-items:center; gap:.6rem; margin-top:.3rem; padding:.35rem .6rem; background:var(--preview-bg)!important; border-radius:40px; border:1px solid var(--accent-soft-border)!important; width:fit-content; flex-shrink:0; transition:background .25s; }
+        .attachment-preview img { width:28px; height:28px; border-radius:8px; object-fit:cover; }
+        .attachment-preview span { font-size:.78rem; color:var(--preview-text)!important; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .attachment-preview .remove-attach { background:transparent; border:none; color:var(--icon-color)!important; cursor:pointer; font-size:.95rem; display:flex; align-items:center; padding:0 .2rem; }
+        .attachment-preview .remove-attach:hover { color:var(--danger-text)!important; }
+
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.85); backdrop-filter:blur(6px); align-items:center; justify-content:center; z-index:1000; padding:1rem; touch-action:none; }
+        .modal.show { display:flex; }
+        .modal-content { width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
+        .modal-image-wrapper { width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; touch-action:none; }
+        #modalImage { max-width:90vw; max-height:85vh; object-fit:contain; display:block; transition:transform .05s linear; transform-origin:center center; user-select:none; -webkit-user-drag:none; pointer-events:auto; touch-action:none; }
+        .modal-close { position:absolute; top:1rem; right:1rem; background:var(--card-bg)!important; border:none; width:40px; height:40px; border-radius:50%; font-size:1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.3); color:var(--text-main)!important; z-index:10; transition:background .25s; }
+        .modal-close:hover { background:var(--icon-hover-bg)!important; }
+        
+        .zoom-controls { position:absolute; bottom:1.5rem; left:50%; transform:translateX(-50%); display:flex; gap:.6rem; background:var(--card-bg)!important; padding:.5rem 1rem; border-radius:40px; box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:10; transition:background .25s; }
+        .zoom-btn { background:transparent; border:none; color:var(--text-main)!important; font-size:1rem; cursor:pointer; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+        .zoom-btn:hover { background:var(--icon-hover-bg)!important; }
+        .zoom-label { font-size:.8rem; color:var(--text-muted)!important; display:flex; align-items:center; padding:0 .3rem; min-width:45px; justify-content:center; font-weight:500; }
+        .save-img-btn { background:var(--success-bg)!important; color:var(--success)!important; border:1px solid var(--success)!important; }
+        .save-img-btn:hover { background:var(--success)!important; color:#fff!important; }
+
+        .confirm-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); backdrop-filter:blur(3px); align-items:center; justify-content:center; z-index:1100; padding:1.5rem; animation:fadeIn .15s ease; }
+        .confirm-overlay.show { display:flex; }
+        .confirm-dialog { background:var(--card-bg)!important; border-radius:24px; padding:1.8rem 1.8rem 1.4rem; max-width:380px; width:100%; box-shadow:0 24px 48px rgba(0,0,0,.25); border:1px solid var(--border)!important; animation:popIn .2s ease; }
+        .confirm-icon { width:48px; height:48px; border-radius:50%; background:var(--danger-bg)!important; color:var(--danger-text)!important; display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin:0 auto 1rem; }
+        .confirm-icon.success { background:var(--success-bg)!important; color:var(--success)!important; }
+        .confirm-title { font-size:1.15rem; font-weight:600; color:var(--text-main)!important; text-align:center; margin-bottom:.4rem; }
+        .confirm-message { font-size:.88rem; color:var(--text-soft)!important; text-align:center; line-height:1.45; margin-bottom:1.4rem; word-break:break-word; }
+        .confirm-item-preview { background:var(--input-bg)!important; border-radius:12px; padding:.6rem .9rem; font-size:.85rem; color:var(--text-main)!important; margin-bottom:1.2rem; border-left:3px solid var(--danger-text); max-height:60px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:break-word; }
+        .confirm-actions { display:flex; gap:.7rem; }
+        .confirm-btn { flex:1; padding:.7rem 1rem; border-radius:14px; font-size:.9rem; font-weight:500; cursor:pointer; transition:all .2s; border:1px solid transparent; display:flex; align-items:center; justify-content:center; gap:.4rem; }
+        .confirm-btn:active { transform:scale(.97); }
+        .confirm-btn.cancel { background:var(--input-bg)!important; color:var(--text-main)!important; border:1px solid var(--border-soft)!important; }
+        .confirm-btn.cancel:hover { background:var(--icon-hover-bg)!important; }
+        .confirm-btn.delete { background:var(--danger-text)!important; color:#fff!important; border:1px solid var(--danger-text)!important; }
+        .confirm-btn.delete:hover { filter:brightness(1.1); }
+        .confirm-btn.primary { background:var(--accent)!important; color:var(--btn-text)!important; border:1px solid var(--accent-dark)!important; }
+        .confirm-btn.primary:hover { background:var(--accent-dark)!important; }
+
+        .learn-hint { margin-top:.8rem; background:var(--hint-bg)!important; border-radius:14px; padding:.6rem 1.1rem; font-size:.8rem; color:var(--preview-text)!important; display:flex; align-items:center; gap:.7rem; border:1px solid var(--hint-border)!important; flex-shrink:0; transition:background .25s; }
+        .learn-hint i { font-size:.95rem; color:var(--accent-dark)!important; }
+        .learn-hint .highlight { font-weight:600; background:var(--accent-soft)!important; padding:.1rem .4rem; border-radius:20px; margin-left:.2rem; }
+
+        #fileInputTodo, #fileInputNote, #fileInputImport, #fileInputEdit, #fileInputChat { display:none; }
+
+        .loading-overlay { position:fixed; inset:0; background:var(--bg)!important; display:flex; align-items:center; justify-content:center; z-index:999; color:var(--accent)!important; font-size:1.2rem; gap:.6rem; transition:opacity .3s, background .25s; opacity:.95; }
+        .loading-overlay.hidden { display:none; }
+
+        .toast { position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%) translateY(80px); background:var(--card-bg)!important; color:var(--text-main)!important; padding:.8rem 1.4rem; border-radius:40px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid var(--border)!important; font-size:.85rem; font-weight:500; display:flex; align-items:center; gap:.6rem; z-index:1200; transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s; opacity:0; pointer-events:none; max-width:90vw; }
+        .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+        .toast i { color:var(--success)!important; font-size:1rem; }
+        .toast.error i { color:var(--danger-text)!important; }
+
+        @media (max-width:520px) {
+            .app-container { padding:1.1rem .85rem .9rem; height:96vh; border-radius:1.5rem; }
+            .header { gap:.4rem; }
+            .header h1 { font-size:1.05rem; gap:.35rem; }
+            .header h1 i { font-size:1.15rem; }
+            .header-right { gap:.3rem; }
+            .smart-badge { display:none; }
+            .theme-btn { width:26px; height:26px; font-size:.7rem; }
+            .data-menu-btn { width:30px; height:30px; font-size:.8rem; }
+            .user-badge { padding:.2rem; max-width:38px; height:30px; justify-content:center; }
+            .user-name { display:none; }
+            .user-avatar { width:24px; height:24px; font-size:.7rem; }
+            .tabs { gap:.25rem; padding:.25rem; }
+            .tab-btn { padding:.55rem .1rem; font-size:.78rem; gap:.25rem; }
+            .tab-btn i { font-size:.8rem; }
+            .input-group { border-radius:20px; padding:.3rem .3rem .3rem .8rem; }
+            .input-group textarea { font-size:.88rem; }
+            .add-btn { padding:.5rem .8rem; font-size:.8rem; }
+            .learn-hint { display:none; }
+            .zoom-controls { bottom:1rem; padding:.4rem .8rem; }
+            .zoom-btn { width:32px; height:32px; font-size:.9rem; }
+            .confirm-dialog { padding:1.4rem 1.2rem 1.1rem; }
+            .auth-card { padding:1.6rem 1.4rem; }
+            .wallet-balance-amount { font-size:1.6rem; }
+            .wallet-icon-big { font-size:2rem; }
+            .wallet-add-row input#walletAmount { flex:0 1 90px; }
+        }
+
+        @media (max-width:380px) {
+            .tab-btn span.tab-label { display:none; }
+            .tab-btn { gap:0; padding:.55rem .1rem; }
+            .tab-btn i { font-size:1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <i class="fas fa-circle-notch fa-spin"></i> Loading…
+    </div>
+
+    <!-- AUTH SCREEN -->
+    <div class="auth-screen hidden" id="authScreen">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <i class="fas fa-check-circle"></i>
+                <h1>smart list</h1>
+            </div>
+            <div class="auth-subtitle">Tasks, notes, wallet & chat — locally secured</div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="authTabLogin">Sign In</button>
+                <button class="auth-tab" id="authTabRegister">Create Account</button>
+            </div>
+
+            <div class="auth-error" id="authError">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="authErrorText"></span>
+            </div>
+
+            <div class="auth-field">
+                <label for="authUsername">Username</label>
+                <div class="auth-input-wrap">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="authUsername" placeholder="Enter username" autocomplete="username" autocapitalize="none" spellcheck="false">
+                </div>
+            </div>
+
+            <div class="auth-field">
+                <label for="authPassword">Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password">
+                    <button class="auth-toggle-eye" id="authToggleEye" type="button" title="Show/hide password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="auth-field" id="authConfirmField" style="display:none;">
+                <label for="authConfirmPassword">Confirm Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="authConfirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+                </div>
+            </div>
+
+            <button class="auth-submit" id="authSubmitBtn">
+                <i class="fas fa-sign-in-alt"></i> <span id="authSubmitText">Sign In</span>
+            </button>
+
+            <div class="auth-hint" id="authHint">
+                No account yet? Tap <strong>Create Account</strong> above.
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div class="app-container hidden" id="appContainer">
+        <div class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-check-circle"></i> smart list</h1>
+            </div>
+            <div class="header-right">
+                <div class="theme-switcher" id="themeSwitcher">
+                    <button class="theme-btn active" data-theme="light" title="Light"><i class="fas fa-sun"></i></button>
+                    <button class="theme-btn" data-theme="dark" title="Dark"><i class="fas fa-moon"></i></button>
+                    <button class="theme-btn" data-theme="gray" title="Light Gray"><i class="fas fa-square"></i></button>
+                </div>
+                <button class="data-menu-btn" id="dataMenuBtn" title="Import / Export">
+                    <i class="fas fa-database"></i>
+                </button>
+                <div class="user-badge" id="userBadge" title="Account">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span class="user-name" id="userNameLabel">user</span>
+                </div>
+                <div class="id-list" id="idList">
+                    <div class="id-list-header">
+                        <div class="id-list-label">Signed in as</div>
+                        <div class="id-list-user"><i class="fas fa-user-circle"></i> <span id="idListName">user</span></div>
+                    </div>
+                    <button class="id-list-item" id="idListChangePasswordBtn">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                    <button class="id-list-item danger" id="idListSignOutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tabTodo" data-panel="todoPanel">
+                <i class="fas fa-list-check"></i> <span class="tab-label">To‑Do</span>
+            </button>
+            <button class="tab-btn" id="tabNote" data-panel="notePanel">
+                <i class="fas fa-note-sticky"></i> <span class="tab-label">Notes</span>
+            </button>
+            <button class="tab-btn" id="tabWallet" data-panel="walletPanel">
+                <i class="fas fa-wallet"></i> <span class="tab-label">Wallet</span>
+            </button>
+            <button class="tab-btn" id="tabChat" data-panel="chatPanel">
+                <i class="fas fa-comments"></i> <span class="tab-label">Chat</span>
+            </button>
+        </div>
+
+        <div class="panel active" id="todoPanel">
+            <div class="input-group" id="todoInputGroup">
+                <textarea id="todoInput" rows="1" placeholder="Add a new task… (Enter = new line, Shift+Enter = add)" aria-label="New task"></textarea>
+                <div class="input-actions">
+                    <button class="attach-btn" id="attachTodoBtn" title="Attach photo"><i class="fas fa-paperclip"></i></button>
+                    <button class="add-btn" id="addTodoBtn"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+            <div id="todoAttachmentPreview" style="margin-bottom:.2rem;"></div>
+
+            <div class="search-group">
+                <i class="fas fa-search"></i>
+                <input type="text" id="todoSearch" placeholder="Search tasks…" aria-label="Search tasks">
+                <button class="search-clear" id="todoSearchClear" title="Clear search" style="display:none;"><i class="fas fa-times-circle"></i></button>
+            </div>
+
+            <div class="list-container" id="todoList"></div>
+        </div>
+
+        <div class="panel" id="notePanel">
+            <div class="input-group" id="noteInputGroup">
+                <textarea id="noteInput" rows="1" placeholder="Write a note… (Enter = new line, Shift+Enter = add)" aria-label="New note"></textarea>
+                <div class="input-actions">
+                    <button class="attach-btn" id="attachNoteBtn" title="Attach photo"><i class="fas fa-paperclip"></i></button>
+                    <button class="add-btn" id="addNoteBtn"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+            <div id="noteAttachmentPreview" style="margin-bottom:.2rem;"></div>
+
+            <div class="search-group">
+                <i class="fas fa-search"></i>
+                <input type="text" id="noteSearch" placeholder="Search notes…" aria-label="Search notes">
+                <button class="search-clear" id="noteSearchClear" title="Clear search" style="display:none;"><i class="fas fa-times-circle"></i></button>
+            </div>
+
+            <div class="list-container" id="noteList"></div>
+        </div>
+
+        <div class="panel wallet-panel" id="walletPanel">
+            <div class="wallet-balance-card">
+                <div>
+                    <div class="wallet-balance-label">Total Balance</div>
+                    <div class="wallet-balance-amount" id="walletBalance">$0.00</div>
+                </div>
+                <i class="fas fa-wallet wallet-icon-big"></i>
+            </div>
+
+            <div class="wallet-add-row">
+                <input type="text" id="walletDesc" placeholder="Description (e.g. Coffee)" maxlength="60">
+                <input type="number" id="walletAmount" placeholder="Amount" step="0.01" min="0.01">
+                <button class="wallet-add-btn" id="walletAddBtn"><i class="fas fa-plus"></i> Add</button>
+            </div>
+            <div class="wallet-type-row">
+                <button class="wallet-tx-type-btn" data-type="expense" id="walletTypeExpense">
+                    <i class="fas fa-arrow-up"></i> Expense
+                </button>
+                <button class="wallet-tx-type-btn" data-type="income" id="walletTypeIncome">
+                    <i class="fas fa-arrow-down"></i> Income
+                </button>
+            </div>
+
+            <div class="wallet-tx-list" id="walletTxList"></div>
+        </div>
+
+        <div class="panel chat-panel" id="chatPanel">
+            
+            <div class="chat-header-row" id="chatHeaderRow" style="display:none;">
+                <div class="chat-target-badge" id="chatTargetBadge">
+                    <i class="fas fa-user"></i> <span id="chatTargetName">Global</span>
+                    <button id="chatTargetClear" title="Back to Global"><i class="fas fa-times-circle"></i></button>
+                </div>
+                <button class="icon-btn delete" id="clearChatBtn" title="Clear Chat History"><i class="fas fa-trash-alt"></i></button>
+            </div>
+
+            <div class="chat-status">
+                <span class="dot offline" id="chatStatusDot"></span>
+                <input type="text" id="chatServerUrl" placeholder="ws://127.0.0.1:9000" value="">
+                <button id="chatConnectBtn"><i class="fas fa-plug"></i> Connect</button>
+                <button id="chatSavedServersBtn" style="background:var(--input-bg);color:var(--text-main);border:1px solid var(--border-soft);margin-left:2px;"><i class="fas fa-list"></i></button>
+            </div>
+            
+            <div class="saved-servers-list" id="savedServersList"></div>
+
+            <div class="chat-online-bar" id="chatOnlineBar" style="display:none;">
+                <span class="chat-online-label">Online</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+            
+            <div class="chat-input-row disabled" id="chatInputRow">
+                <button class="attach-btn" id="attachChatBtn" title="Attach photo"><i class="fas fa-paperclip"></i></button>
+                <input type="text" id="chatInput" placeholder="Type a message…" maxlength="500">
+                <button class="chat-send-btn" id="chatSendBtn" disabled><i class="fas fa-paper-plane"></i> Send</button>
+            </div>
+        </div>
+
+        <div class="learn-hint">
+            <i class="fas fa-lightbulb"></i>
+            <span>Smart learning: items you check off often get <span class="highlight">prioritized</span>.</span>
+        </div>
+    </div>
+
+    <input type="file" id="fileInputTodo" accept="image/*">
+    <input type="file" id="fileInputNote" accept="image/*">
+    <input type="file" id="fileInputImport" accept=".json,application/json">
+    <input type="file" id="fileInputEdit" accept="image/*">
+    <input type="file" id="fileInputChat" accept="image/*">
+
+    <div class="data-menu" id="dataMenu">
+        <div class="data-menu-panel">
+            <div class="data-menu-title">Data</div>
+            <button class="data-menu-item" id="exportBtn">
+                <i class="fas fa-file-export"></i>
+                <div>Export JSON <span class="item-desc">Save all items, wallet & photos to a file</span></div>
+            </button>
+            <button class="data-menu-item" id="importBtn">
+                <i class="fas fa-file-import"></i>
+                <div>Import JSON <span class="item-desc">Restore from a backup file</span></div>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+            <div class="modal-image-wrapper" id="modalImageWrapper">
+                <img id="modalImage" src="" alt="attachment preview" draggable="false">
+            </div>
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoomOutBtn" title="Zoom out"><i class="fas fa-search-minus"></i></button>
+                <span class="zoom-label" id="zoomLabel">100%</span>
+                <button class="zoom-btn" id="zoomInBtn" title="Zoom in"><i class="fas fa-search-plus"></i></button>
+                <button class="zoom-btn" id="zoomResetBtn" title="Reset zoom"><i class="fas fa-compress"></i></button>
+                <button class="zoom-btn save-img-btn" id="saveImageBtn" title="Save Image" style="margin-left:10px; width:auto; padding:0 15px; border-radius:20px;"><i class="fas fa-download"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-dialog">
+            <div class="confirm-icon"><i class="fas fa-trash-alt"></i></div>
+            <div class="confirm-title">Delete this item?</div>
+            <div class="confirm-message">This action cannot be undone.</div>
+            <div class="confirm-item-preview" id="confirmItemPreview"></div>
+            <div class="confirm-actions">
+                <button class="confirm-btn cancel" id="confirmCancelBtn"><i class="fas fa-times"></i> Cancel</button>
+                <button class="confirm-btn delete" id="confirmDeleteBtn"><i class="fas fa-trash-alt"></i> Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-overlay" id="importConfirmOverlay">
+        <div class="confirm-dialog">
+            <div class="confirm-icon success"><i class="fas fa-file-import"></i></div>
+            <div class="confirm-title">Import backup?</div>
+            <div class="confirm-message" id="importConfirmMessage">This will replace your current data with the backup file. This cannot be undone.</div>
+            <div class="confirm-actions">
+                <button class="confirm-btn cancel" id="importCancelBtn"><i class="fas fa-times"></i> Cancel</button>
+                <button class="confirm-btn primary" id="importConfirmBtn"><i class="fas fa-check"></i> Import</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-overlay" id="logoutConfirmOverlay">
+        <div class="confirm-dialog">
+            <div class="confirm-icon"><i class="fas fa-sign-out-alt"></i></div>
+            <div class="confirm-title">Sign out?</div>
+            <div class="confirm-message">Your data will stay saved. You'll need to sign in again to access your items.</div>
+            <div class="confirm-actions">
+                <button class="confirm-btn cancel" id="logoutCancelBtn"><i class="fas fa-times"></i> Cancel</button>
+                <button class="confirm-btn delete" id="logoutConfirmBtn"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-overlay" id="changePasswordOverlay">
+        <div class="confirm-dialog" style="max-width:400px;">
+            <div class="confirm-icon" style="background:var(--accent-soft);color:var(--accent);"><i class="fas fa-key"></i></div>
+            <div class="confirm-title">Change Password</div>
+            <div id="changePwError" class="auth-error" style="display:none;margin-bottom:.8rem;"><i class="fas fa-exclamation-circle"></i><span id="changePwErrorText"></span></div>
+            <div class="auth-field">
+                <label>Current Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="cpCurrentPw" placeholder="Enter current password">
+                </div>
+            </div>
+            <div class="auth-field">
+                <label>New Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="cpNewPw" placeholder="At least 4 characters">
+                </div>
+            </div>
+            <div class="auth-field">
+                <label>Confirm New Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="cpConfirmPw" placeholder="Re-enter new password">
+                </div>
+            </div>
+            <div class="confirm-actions" style="margin-top:.5rem;">
+                <button class="confirm-btn cancel" id="cpCancelBtn"><i class="fas fa-times"></i> Cancel</button>
+                <button class="confirm-btn primary" id="cpSaveBtn"><i class="fas fa-check"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-overlay" id="clearChatOverlay">
+        <div class="confirm-dialog">
+            <div class="confirm-icon"><i class="fas fa-trash-alt"></i></div>
+            <div class="confirm-title">Clear chat history?</div>
+            <div class="confirm-message">This will delete all messages for this device. Cannot be undone.</div>
+            <div class="confirm-actions">
+                <button class="confirm-btn cancel" id="clearChatCancelBtn"><i class="fas fa-times"></i> Cancel</button>
+                <button class="confirm-btn delete" id="clearChatConfirmBtn"><i class="fas fa-trash-alt"></i> Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- SOUND AUDIO ELEMENT -->
+    <audio id="chatSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <script>
+        // THEME
+        (function() {
+            const THEME_KEY = 'smartNotesTheme';
+            const themeButtons = document.querySelectorAll('.theme-btn');
+            const root = document.documentElement;
+            function setTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                localStorage.setItem(THEME_KEY, theme);
+                themeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.theme === theme));
+                const metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme) {
+                    const colors = { light: '#ffffff', dark: '#1e293b', gray: '#f1f5f9' };
+                    metaTheme.setAttribute('content', colors[theme] || '#ffffff');
+                }
+            }
+            themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+            const saved = localStorage.getItem(THEME_KEY);
+            setTheme(saved && ['light','dark','gray'].includes(saved) ? saved : 'light');
+            window.setAppTheme = setTheme;
+        })();
+
+        // disable zoom
+        document.addEventListener('touchmove', function (e) {
+            if (e.target.closest('#imageModal')) return;
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+        document.addEventListener('wheel', function (e) {
+            if (e.target.closest('#imageModal')) return;
+            if (e.ctrlKey) e.preventDefault();
+        }, { passive: false });
+        document.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) e.preventDefault();
+        });
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (e) {
+            if (e.target.closest('#imageModal')) return;
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) e.preventDefault();
+            lastTouchEnd = now;
+        }, { passive: false });
+
+        (function(){
+            const DB_NAME = 'SmartNotesDB';
+            const DB_VERSION = 3;
+            const STORE_ITEMS = 'items';
+            const STORE_META = 'meta';
+            const STORE_USERS = 'users';
+            const STORE_WALLET = 'wallet';
+            const SESSION_KEY = 'smartNotesSession';
+            const SAVED_SERVERS_KEY = 'smartNotesSavedServers';
+
+            let db = null;
+
+            async function hashPassword(password, salt) {
+                const enc = new TextEncoder();
+                const data = enc.encode(password + '::' + salt);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            function generateSalt() {
+                const arr = new Uint8Array(16);
+                crypto.getRandomValues(arr);
+                return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+
+            function openDB() {
+                return new Promise((resolve, reject) => {
+                    const req = indexedDB.open(DB_NAME, DB_VERSION);
+                    req.onupgradeneeded = (e) => {
+                        const database = e.target.result;
+                        if (!database.objectStoreNames.contains(STORE_ITEMS)) database.createObjectStore(STORE_ITEMS, { keyPath: 'id' });
+                        if (!database.objectStoreNames.contains(STORE_META)) database.createObjectStore(STORE_META, { keyPath: 'key' });
+                        if (!database.objectStoreNames.contains(STORE_USERS)) database.createObjectStore(STORE_USERS, { keyPath: 'username' });
+                        if (!database.objectStoreNames.contains(STORE_WALLET)) database.createObjectStore(STORE_WALLET, { keyPath: 'id' });
+                    };
+                    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+                    req.onerror = (e) => reject(e.target.error);
+                });
+            }
+            function dbGetAll(storeName) {
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(storeName, 'readonly');
+                    const req = tx.objectStore(storeName).getAll();
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+            function dbGet(storeName, key) {
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(storeName, 'readonly');
+                    const req = tx.objectStore(storeName).get(key);
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+            function dbPut(storeName, value) {
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(storeName, 'readwrite');
+                    const req = tx.objectStore(storeName).put(value);
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+            function dbDelete(storeName, key) {
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(storeName, 'readwrite');
+                    const req = tx.objectStore(storeName).delete(key);
+                    req.onsuccess = () => resolve();
+                    req.onerror = () => reject(req.error);
+                });
+            }
+
+            let items = [];
+            let taskFrequency = {};
+            let walletTransactions = [];
+            let currentUser = null;
+            let pendingTodoImage = null;
+            let pendingNoteImage = null;
+            let pendingChatImage = null;
+            let todoSearchTerm = '';
+            let noteSearchTerm = '';
+            let pendingDeleteId = null;
+            let pendingImportData = null;
+            let authMode = 'login';
+            let walletTxType = 'expense';
+
+            // edit state
+            let editingId = null;
+            let editingText = '';
+            let editingImage = null;
+            let editingImageChanged = false;
+
+            // CHAT STATE
+            let broadcastChannel = null;
+            let ws = null;
+            let chatMessages = [];
+            let onlineUsers = [];
+            let chatTargetId = 'global';
+            let chatTargetName = 'Global';
+            const CHAT_STORAGE_KEY = 'smartNotesChatHistory';
+
+            // DOM
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const authScreen = document.getElementById('authScreen');
+            const authTabLogin = document.getElementById('authTabLogin');
+            const authTabRegister = document.getElementById('authTabRegister');
+            const authError = document.getElementById('authError');
+            const authErrorText = document.getElementById('authErrorText');
+            const authUsername = document.getElementById('authUsername');
+            const authPassword = document.getElementById('authPassword');
+            const authConfirmPassword = document.getElementById('authConfirmPassword');
+            const authConfirmField = document.getElementById('authConfirmField');
+            const authToggleEye = document.getElementById('authToggleEye');
+            const authSubmitBtn = document.getElementById('authSubmitBtn');
+            const authSubmitText = document.getElementById('authSubmitText');
+            const authHint = document.getElementById('authHint');
+
+            const appContainer = document.getElementById('appContainer');
+            const userAvatar = document.getElementById('userAvatar');
+            const userNameLabel = document.getElementById('userNameLabel');
+            const userBadge = document.getElementById('userBadge');
+            const idList = document.getElementById('idList');
+            const idListName = document.getElementById('idListName');
+            const idListSignOutBtn = document.getElementById('idListSignOutBtn');
+            const idListChangePasswordBtn = document.getElementById('idListChangePasswordBtn');
+
+            const todoListEl = document.getElementById('todoList');
+            const noteListEl = document.getElementById('noteList');
+            const walletTxListEl = document.getElementById('walletTxList');
+            const walletBalanceEl = document.getElementById('walletBalance');
+            const todoInput = document.getElementById('todoInput');
+            const noteInput = document.getElementById('noteInput');
+            const attachTodoBtn = document.getElementById('attachTodoBtn');
+            const attachNoteBtn = document.getElementById('attachNoteBtn');
+            const attachChatBtn = document.getElementById('attachChatBtn');
+            const fileInputTodo = document.getElementById('fileInputTodo');
+            const fileInputNote = document.getElementById('fileInputNote');
+            const fileInputImport = document.getElementById('fileInputImport');
+            const fileInputEdit = document.getElementById('fileInputEdit');
+            const fileInputChat = document.getElementById('fileInputChat');
+            const todoAttachmentPreview = document.getElementById('todoAttachmentPreview');
+            const noteAttachmentPreview = document.getElementById('noteAttachmentPreview');
+            const addTodoBtn = document.getElementById('addTodoBtn');
+            const addNoteBtn = document.getElementById('addNoteBtn');
+            const tabTodo = document.getElementById('tabTodo');
+            const tabNote = document.getElementById('tabNote');
+            const tabWallet = document.getElementById('tabWallet');
+            const tabChat = document.getElementById('tabChat');
+            const todoPanel = document.getElementById('todoPanel');
+            const notePanel = document.getElementById('notePanel');
+            const walletPanel = document.getElementById('walletPanel');
+            const chatPanel = document.getElementById('chatPanel');
+
+            const todoSearchInput = document.getElementById('todoSearch');
+            const noteSearchInput = document.getElementById('noteSearch');
+            const todoSearchClear = document.getElementById('todoSearchClear');
+            const noteSearchClear = document.getElementById('noteSearchClear');
+
+            const dataMenuBtn = document.getElementById('dataMenuBtn');
+            const dataMenu = document.getElementById('dataMenu');
+            const exportBtn = document.getElementById('exportBtn');
+            const importBtn = document.getElementById('importBtn');
+
+            const imageModal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalImageWrapper = document.getElementById('modalImageWrapper');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            const saveImageBtn = document.getElementById('saveImageBtn');
+
+            const confirmOverlay = document.getElementById('confirmOverlay');
+            const confirmItemPreview = document.getElementById('confirmItemPreview');
+            const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+            const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+            const importConfirmOverlay = document.getElementById('importConfirmOverlay');
+            const importConfirmMessage = document.getElementById('importConfirmMessage');
+            const importCancelBtn = document.getElementById('importCancelBtn');
+            const importConfirmBtn = document.getElementById('importConfirmBtn');
+
+            const logoutConfirmOverlay = document.getElementById('logoutConfirmOverlay');
+            const logoutCancelBtn = document.getElementById('logoutCancelBtn');
+            const logoutConfirmBtn = document.getElementById('logoutConfirmBtn');
+
+            const changePasswordOverlay = document.getElementById('changePasswordOverlay');
+            const cpCurrentPw = document.getElementById('cpCurrentPw');
+            const cpNewPw = document.getElementById('cpNewPw');
+            const cpConfirmPw = document.getElementById('cpConfirmPw');
+            const cpCancelBtn = document.getElementById('cpCancelBtn');
+            const cpSaveBtn = document.getElementById('cpSaveBtn');
+            const changePwError = document.getElementById('changePwError');
+            const changePwErrorText = document.getElementById('changePwErrorText');
+
+            const walletDesc = document.getElementById('walletDesc');
+            const walletAmount = document.getElementById('walletAmount');
+            const walletAddBtn = document.getElementById('walletAddBtn');
+            const walletTypeExpense = document.getElementById('walletTypeExpense');
+            const walletTypeIncome = document.getElementById('walletTypeIncome');
+
+            const chatServerUrl = document.getElementById('chatServerUrl');
+            const chatConnectBtn = document.getElementById('chatConnectBtn');
+            const chatStatusDot = document.getElementById('chatStatusDot');
+            const chatMessagesEl = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const chatSendBtn = document.getElementById('chatSendBtn');
+            const chatInputRow = document.getElementById('chatInputRow');
+            const chatHeaderRow = document.getElementById('chatHeaderRow');
+            const chatTargetNameEl = document.getElementById('chatTargetName');
+            const chatTargetClear = document.getElementById('chatTargetClear');
+            const clearChatBtn = document.getElementById('clearChatBtn');
+            const clearChatOverlay = document.getElementById('clearChatOverlay');
+            const clearChatCancelBtn = document.getElementById('clearChatCancelBtn');
+            const clearChatConfirmBtn = document.getElementById('clearChatConfirmBtn');
+            const chatOnlineBar = document.getElementById('chatOnlineBar');
+            const chatSound = document.getElementById('chatSound');
+            
+            const chatSavedServersBtn = document.getElementById('chatSavedServersBtn');
+            const savedServersList = document.getElementById('savedServersList');
+
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            let toastTimer = null;
+
+            function showToast(message, isError) {
+                toastMessage.textContent = message;
+                toast.classList.toggle('error', !!isError);
+                const icon = toast.querySelector('i');
+                icon.className = isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+                toast.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+
+            // AUTH
+            function showAuthError(msg) { authErrorText.textContent = msg; authError.classList.add('show'); }
+            function hideAuthError() { authError.classList.remove('show'); }
+            function setAuthMode(mode) {
+                authMode = mode; hideAuthError();
+                if (mode === 'login') {
+                    authTabLogin.classList.add('active'); authTabRegister.classList.remove('active');
+                    authConfirmField.style.display = 'none';
+                    authSubmitText.textContent = 'Sign In';
+                    authSubmitBtn.querySelector('i').className = 'fas fa-sign-in-alt';
+                    authHint.innerHTML = 'No account yet? Tap <strong>Create Account</strong> above.';
+                    authPassword.setAttribute('autocomplete', 'current-password');
+                } else {
+                    authTabLogin.classList.remove('active'); authTabRegister.classList.add('active');
+                    authConfirmField.style.display = 'block';
+                    authSubmitText.textContent = 'Create Account';
+                    authSubmitBtn.querySelector('i').className = 'fas fa-user-plus';
+                    authHint.innerHTML = 'Already have an account? Tap <strong>Sign In</strong> above.';
+                    authPassword.setAttribute('autocomplete', 'new-password');
+                }
+            }
+            authTabLogin.addEventListener('click', () => setAuthMode('login'));
+            authTabRegister.addEventListener('click', () => setAuthMode('register'));
+            authToggleEye.addEventListener('click', () => {
+                const isPassword = authPassword.type === 'password';
+                authPassword.type = isPassword ? 'text' : 'password';
+                authToggleEye.querySelector('i').className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+            });
+
+            function showAuthScreen() {
+                authScreen.classList.remove('hidden');
+                appContainer.classList.add('hidden');
+                loadingOverlay.classList.add('hidden');
+                authUsername.value = ''; authPassword.value = ''; authConfirmPassword.value = '';
+                hideAuthError(); setAuthMode('login');
+                setTimeout(() => authUsername.focus(), 200);
+            }
+            function showApp() {
+                authScreen.classList.add('hidden');
+                appContainer.classList.remove('hidden');
+                loadingOverlay.classList.add('hidden');
+                const displayName = currentUser ? currentUser.username : 'user';
+                userAvatar.textContent = displayName.charAt(0).toUpperCase();
+                userNameLabel.textContent = displayName;
+                idListName.textContent = displayName;
+            }
+
+            authSubmitBtn.addEventListener('click', handleAuthSubmit);
+            authPassword.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); } });
+            authConfirmPassword.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); } });
+            authUsername.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); authPassword.focus(); } });
+
+            async function handleAuthSubmit() {
+                hideAuthError();
+                const username = authUsername.value.trim();
+                const password = authPassword.value;
+                const confirm = authConfirmPassword.value;
+
+                if (!username) { showAuthError('Please enter a username'); return; }
+                if (!/^[a-zA-Z0-9_.-]{3,30}$/.test(username)) { showAuthError('Username: 3–30 chars, letters, numbers, _ . -'); return; }
+                if (!password) { showAuthError('Please enter a password'); return; }
+                if (password.length < 4) { showAuthError('Password must be at least 4 characters'); return; }
+
+                if (authMode === 'register') {
+                    if (password !== confirm) { showAuthError('Passwords do not match'); return; }
+                    const existing = await dbGet(STORE_USERS, username.toLowerCase());
+                    if (existing) { showAuthError('Username already taken'); return; }
+                    const salt = generateSalt();
+                    const hash = await hashPassword(password, salt);
+                    await dbPut(STORE_USERS, { username: username.toLowerCase(), displayName: username, salt, hash, createdAt: new Date().toISOString() });
+                    await signIn(username.toLowerCase(), username);
+                } else {
+                    const user = await dbGet(STORE_USERS, username.toLowerCase());
+                    if (!user) { showAuthError('No account with that username'); return; }
+                    const hash = await hashPassword(password, user.salt);
+                    if (hash !== user.hash) { showAuthError('Incorrect password'); return; }
+                    await signIn(user.username, user.displayName || user.username);
+                }
+            }
+
+            async function signIn(usernameKey, displayName) {
+                currentUser = { username: displayName, key: usernameKey };
+                localStorage.setItem(SESSION_KEY, JSON.stringify({ key: usernameKey, displayName: displayName }));
+                await loadUserData();
+                initChat();
+                showApp();
+            }
+            async function signOut() {
+                currentUser = null;
+                localStorage.removeItem(SESSION_KEY);
+                items = []; taskFrequency = []; walletTransactions = [];
+                todoSearchTerm = ''; noteSearchTerm = '';
+                disconnectChat();
+                showAuthScreen();
+            }
+
+            function freqMetaKey() { return currentUser ? `taskFrequency::${currentUser.key}` : 'taskFrequency'; }
+
+            async function loadUserData() {
+                const allItems = await dbGetAll(STORE_ITEMS);
+                const myKey = currentUser.key;
+                for (const it of allItems) {
+                    if (!it.owner) { it.owner = myKey; await dbPut(STORE_ITEMS, it); }
+                }
+                items = allItems.filter(it => it.owner === myKey);
+                for (const it of items) {
+                    if (!it.createdAt) { it.createdAt = new Date().toISOString(); await dbPut(STORE_ITEMS, it); }
+                }
+                const metaAll = await dbGetAll(STORE_META);
+                const doc = metaAll.find(m => m.key === freqMetaKey());
+                taskFrequency = (doc && doc.value) ? doc.value : {};
+
+                const allWallet = await dbGetAll(STORE_WALLET);
+                walletTransactions = allWallet.filter(w => w.owner === myKey);
+
+                todoSearchTerm = ''; noteSearchTerm = '';
+                if (todoSearchInput) todoSearchInput.value = '';
+                if (noteSearchInput) noteSearchInput.value = '';
+                editingId = null;
+                render();
+            }
+            async function persistItem(item) { item.owner = currentUser.key; await dbPut(STORE_ITEMS, item); }
+            async function persistFrequency() { await dbPut(STORE_META, { key: freqMetaKey(), value: taskFrequency }); }
+            async function removeItemFromDB(id) { await dbDelete(STORE_ITEMS, id); }
+            async function persistWalletTx(tx) { tx.owner = currentUser.key; await dbPut(STORE_WALLET, tx); }
+            async function removeWalletTxFromDB(id) { await dbDelete(STORE_WALLET, id); }
+
+            function formatDate(isoString) {
+                if (!isoString) return '';
+                const date = new Date(isoString);
+                const now = new Date();
+                const diffMs = now - date;
+                const diffMins = Math.floor(diffMs / 60000);
+                const diffHours = Math.floor(diffMs / 3600000);
+                const diffDays = Math.floor(diffMs / 86400000);
+                if (diffMins < 1) return 'just now';
+                if (diffMins < 60) return diffMins + 'm ago';
+                if (diffHours < 24) return diffHours + 'h ago';
+                if (diffDays < 7) return diffDays + 'd ago';
+                const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                const d = date.getDate();
+                const m = months[date.getMonth()];
+                const y = date.getFullYear();
+                const currentYear = now.getFullYear();
+                return y === currentYear ? `${m} ${d}` : `${m} ${d}, ${y}`;
+            }
+
+            // ZOOM & SAVE IMAGE
+            const zoomState = { scale: 1, translateX: 0, translateY: 0, isDragging: false, dragStartX: 0, dragStartY: 0, minScale: 0.5, maxScale: 5 };
+            const zoomLabel = document.getElementById('zoomLabel');
+            const zoomInBtn = document.getElementById('zoomInBtn');
+            const zoomOutBtn = document.getElementById('zoomOutBtn');
+            const zoomResetBtn = document.getElementById('zoomResetBtn');
+            function applyZoom() {
+                modalImage.style.transform = `translate(${zoomState.translateX}px, ${zoomState.translateY}px) scale(${zoomState.scale})`;
+                zoomLabel.textContent = Math.round(zoomState.scale * 100) + '%';
+            }
+            function resetZoom() { zoomState.scale = 1; zoomState.translateX = 0; zoomState.translateY = 0; applyZoom(); }
+            zoomInBtn.addEventListener('click', () => { zoomState.scale = Math.min(5, zoomState.scale + 0.25); applyZoom(); });
+            zoomOutBtn.addEventListener('click', () => { zoomState.scale = Math.max(0.5, zoomState.scale - 0.25); applyZoom(); });
+            zoomResetBtn.addEventListener('click', resetZoom);
+            modalImageWrapper.addEventListener('wheel', (e) => {
+                if (!imageModal.classList.contains('show')) return;
+                e.preventDefault();
+                zoomState.scale = e.deltaY < 0 ? Math.min(5, zoomState.scale + 0.1) : Math.max(0.5, zoomState.scale - 0.1);
+                applyZoom();
+            }, { passive: false });
+            let initialDistance = 0, initialScale = 1, isPinching = false, isDraggingImg = false;
+            modalImageWrapper.addEventListener('touchstart', (e) => {
+                if (!imageModal.classList.contains('show')) return;
+                if (e.touches.length === 2) {
+                    isPinching = true; isDraggingImg = false;
+                    initialDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                    initialScale = zoomState.scale;
+                } else if (e.touches.length === 1) {
+                    isDraggingImg = true; isPinching = false;
+                    zoomState.dragStartX = e.touches[0].clientX - zoomState.translateX;
+                    zoomState.dragStartY = e.touches[0].clientY - zoomState.translateY;
+                }
+            }, { passive: false });
+            modalImageWrapper.addEventListener('touchmove', (e) => {
+                if (!imageModal.classList.contains('show')) return;
+                if (isPinching && e.touches.length === 2) {
+                    e.preventDefault();
+                    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                    zoomState.scale = Math.max(0.5, Math.min(5, initialScale * (d / initialDistance)));
+                    applyZoom();
+                } else if (isDraggingImg && e.touches.length === 1) {
+                    e.preventDefault();
+                    zoomState.translateX = e.touches[0].clientX - zoomState.dragStartX;
+                    zoomState.translateY = e.touches[0].clientY - zoomState.dragStartY;
+                    applyZoom();
+                }
+            }, { passive: false });
+            modalImageWrapper.addEventListener('touchend', (e) => {
+                if (e.touches.length === 0) { isPinching = false; isDraggingImg = false; }
+                else if (e.touches.length === 1 && isPinching) {
+                    isPinching = false; isDraggingImg = true;
+                    zoomState.dragStartX = e.touches[0].clientX - zoomState.translateX;
+                    zoomState.dragStartY = e.touches[0].clientY - zoomState.translateY;
+                }
+            });
+            modalImageWrapper.addEventListener('mousedown', (e) => {
+                if (!imageModal.classList.contains('show')) return;
+                if (e.target === modalCloseBtn || e.target === saveImageBtn) return;
+                isDraggingImg = true;
+                zoomState.dragStartX = e.clientX - zoomState.translateX;
+                zoomState.dragStartY = e.clientY - zoomState.translateY;
+                e.preventDefault();
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDraggingImg || !imageModal.classList.contains('show')) return;
+                zoomState.translateX = e.clientX - zoomState.dragStartX;
+                zoomState.translateY = e.clientY - zoomState.dragStartY;
+                applyZoom();
+            });
+            window.addEventListener('mouseup', () => { isDraggingImg = false; });
+            
+            // SAVE IMAGE
+            saveImageBtn.addEventListener('click', () => {
+                const src = modalImage.src;
+                if (!src) return;
+                const a = document.createElement('a');
+                a.href = src;
+                a.download = `smart-list-image-${Date.now()}.jpg`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast('Image downloaded');
+            });
+
+            // TABS
+            function setActiveTab(tab) {
+                tabTodo.classList.toggle('active', tab === 'todo');
+                tabNote.classList.toggle('active', tab === 'note');
+                tabWallet.classList.toggle('active', tab === 'wallet');
+                tabChat.classList.toggle('active', tab === 'chat');
+                todoPanel.classList.toggle('active', tab === 'todo');
+                notePanel.classList.toggle('active', tab === 'note');
+                walletPanel.classList.toggle('active', tab === 'wallet');
+                chatPanel.classList.toggle('active', tab === 'chat');
+                if (tab === 'chat') {
+                    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+                    setTimeout(() => chatInput.focus(), 100);
+                }
+            }
+            tabTodo.addEventListener('click', () => setActiveTab('todo'));
+            tabNote.addEventListener('click', () => setActiveTab('note'));
+            tabWallet.addEventListener('click', () => setActiveTab('wallet'));
+            tabChat.addEventListener('click', () => setActiveTab('chat'));
+
+            // HELPERS
+            function generateId() { return Date.now() + '-' + Math.random().toString(36).substr(2, 9); }
+            function normalizeKey(text) { return text.trim().toLowerCase(); }
+            function updateFrequencyOnComplete(item) {
+                if (item.type !== 'todo') return;
+                const key = normalizeKey(item.text);
+                if (!key) return;
+                taskFrequency[key] = (taskFrequency[key] || 0) + 1;
+                item.learnCount = (item.learnCount || 0) + 1;
+            }
+            function sortTodos(arr) {
+                return [...arr].sort((a, b) => {
+                    if (a.completed !== b.completed) return a.completed ? 1 : -1;
+                    const fa = taskFrequency[normalizeKey(a.text)] || 0;
+                    const fb = taskFrequency[normalizeKey(b.text)] || 0;
+                    if (fa !== fb) return fb - fa;
+                    return b.id.localeCompare(a.id);
+                });
+            }
+            function sortNotes(arr) { return [...arr].sort((a, b) => b.id.localeCompare(a.id)); }
+            function escapeHtml(s) {
+                return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+            }
+            function matchesSearch(item, term) { return !term || item.text.toLowerCase().includes(term.toLowerCase()); }
+
+            // WALLET
+            function renderWallet() {
+                const sorted = [...walletTransactions].sort((a, b) => b.id.localeCompare(a.id));
+                let balance = 0;
+                sorted.forEach(tx => {
+                    balance += tx.type === 'income' ? tx.amount : -tx.amount;
+                });
+                walletBalanceEl.textContent = '$' + Math.abs(balance).toFixed(2) + (balance < 0 ? ' (negative)' : '');
+                walletBalanceEl.style.color = balance < 0 ? 'var(--danger-text)' : 'var(--text-main)';
+
+                if (sorted.length === 0) {
+                    walletTxListEl.innerHTML = `<div class="wallet-empty"><i class="fas fa-receipt"></i> No transactions yet. Add your first one!</div>`;
+                    return;
+                }
+                walletTxListEl.innerHTML = sorted.map(tx => {
+                    const isIncome = tx.type === 'income';
+                    const iconClass = isIncome ? 'income' : 'expense';
+                    const icon = isIncome ? 'fa-arrow-down' : 'fa-arrow-up';
+                    const sign = isIncome ? '+' : '−';
+                    return `
+                        <div class="wallet-tx" data-id="${tx.id}">
+                            <div class="wallet-tx-icon ${iconClass}"><i class="fas ${icon}"></i></div>
+                            <div class="wallet-tx-body">
+                                <div class="wallet-tx-desc">${escapeHtml(tx.description)}</div>
+                                <div class="wallet-tx-date">${formatDate(tx.createdAt)}</div>
+                            </div>
+                            <div class="wallet-tx-amount ${iconClass}">${sign}$${tx.amount.toFixed(2)}</div>
+                            <button class="wallet-tx-del" data-id="${tx.id}" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                        </div>`;
+                }).join('');
+
+                walletTxListEl.querySelectorAll('.wallet-tx-del').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        const id = e.target.closest('.wallet-tx-del').getAttribute('data-id');
+                        walletTransactions = walletTransactions.filter(t => t.id !== id);
+                        await removeWalletTxFromDB(id);
+                        renderWallet();
+                    });
+                });
+            }
+
+            function setWalletType(type) {
+                walletTxType = type;
+                const expBtn = walletTypeExpense;
+                const incBtn = walletTypeIncome;
+                if (type === 'expense') {
+                    expBtn.style.background = 'var(--danger-bg)';
+                    expBtn.style.color = 'var(--danger-text)';
+                    expBtn.style.borderColor = 'var(--danger-text)';
+                    incBtn.style.background = 'var(--card-bg)';
+                    incBtn.style.color = 'var(--text-soft)';
+                    incBtn.style.borderColor = 'var(--border-soft)';
+                } else {
+                    incBtn.style.background = 'var(--success-bg)';
+                    incBtn.style.color = 'var(--success)';
+                    incBtn.style.borderColor = 'var(--success)';
+                    expBtn.style.background = 'var(--card-bg)';
+                    expBtn.style.color = 'var(--text-soft)';
+                    expBtn.style.borderColor = 'var(--border-soft)';
+                }
+            }
+            walletTypeExpense.addEventListener('click', () => setWalletType('expense'));
+            walletTypeIncome.addEventListener('click', () => setWalletType('income'));
+            setWalletType('expense');
+
+            async function addWalletTx() {
+                const desc = walletDesc.value.trim();
+                const amount = parseFloat(walletAmount.value);
+                if (!desc) { showToast('Please enter a description', true); return; }
+                if (!amount || amount <= 0 || isNaN(amount)) { showToast('Please enter a valid amount', true); return; }
+                const tx = {
+                    id: generateId(),
+                    description: desc,
+                    amount: Math.round(amount * 100) / 100,
+                    type: walletTxType,
+                    createdAt: new Date().toISOString(),
+                    owner: currentUser.key
+                };
+                walletTransactions.push(tx);
+                await persistWalletTx(tx);
+                walletDesc.value = '';
+                walletAmount.value = '';
+                renderWallet();
+                showToast(walletTxType === 'income' ? 'Income added' : 'Expense added');
+            }
+            walletAddBtn.addEventListener('click', addWalletTx);
+            walletAmount.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); addWalletTx(); } });
+            walletDesc.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); walletAmount.focus(); } });
+
+            // ============ CHAT ============
+            function chatStorageKey() { return currentUser ? CHAT_STORAGE_KEY + '::' + currentUser.key : CHAT_STORAGE_KEY; }
+
+            function loadChatHistory() {
+                try {
+                    const raw = localStorage.getItem(chatStorageKey());
+                    chatMessages = raw ? JSON.parse(raw) : [];
+                } catch (e) { chatMessages = []; }
+            }
+            function saveChatHistory() {
+                try { localStorage.setItem(chatStorageKey(), JSON.stringify(chatMessages.slice(-300))); } catch (e) {}
+            }
+
+            function renderChat() {
+                let filtered = chatMessages;
+                if (chatTargetId === 'global') {
+                    filtered = chatMessages.filter(m => !m.target || m.target === 'global');
+                } else {
+                    filtered = chatMessages.filter(m => 
+                        (m.sender === currentUser.key && m.target === chatTargetId) || 
+                        (m.sender === chatTargetId && m.target === currentUser.key)
+                    );
+                }
+
+                if (filtered.length === 0) {
+                    chatMessagesEl.innerHTML = `<div class="chat-empty"><i class="fas fa-comments"></i> No messages yet. Say hello! 👋</div>`;
+                    return;
+                }
+                chatMessagesEl.innerHTML = filtered.map(m => {
+                    const isMe = m.sender === currentUser.key;
+                    const imgHtml = m.image ? `<br><img src="${m.image}" onclick="openChatImage('${m.image}')" alt="photo">` : '';
+                    return `
+                        <div class="chat-msg ${isMe ? 'me' : 'other'}">
+                            <div class="chat-bubble">${escapeHtml(m.text)}${imgHtml}</div>
+                            <div class="chat-meta">${isMe ? 'You' : escapeHtml(m.senderName || m.sender)} · ${formatDate(m.createdAt)}</div>
+                        </div>`;
+                }).join('');
+                chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+            }
+
+            // GLOBAL FUNCTION FOR CHAT IMAGE CLICK
+            window.openChatImage = function(src) {
+                modalImage.src = src;
+                resetZoom();
+                imageModal.classList.add('show');
+            };
+
+            function updateChatHeader() {
+                if (chatTargetId === 'global') {
+                    chatHeaderRow.style.display = 'none';
+                    chatInput.placeholder = "Message Global Chat...";
+                } else {
+                    chatHeaderRow.style.display = 'flex';
+                    chatTargetNameEl.textContent = chatTargetName;
+                    chatInput.placeholder = `Message ${chatTargetName} privately...`;
+                }
+            }
+
+            function renderOnlineUsers() {
+                if (!onlineUsers || onlineUsers.length === 0) {
+                    chatOnlineBar.style.display = 'none';
+                    return;
+                }
+                chatOnlineBar.style.display = 'flex';
+                let html = `<span class="chat-online-label">Online</span>`;
+                
+                html += `<div class="online-user-pill ${chatTargetId === 'global' ? 'active' : ''}" data-id="global" data-name="Global">
+                            <i class="fas fa-globe"></i> Global
+                         </div>`;
+
+                onlineUsers.forEach(u => {
+                    if (u.id === currentUser.key) return;
+                    const isActive = chatTargetId === u.id ? 'active' : '';
+                    html += `<div class="online-user-pill ${isActive}" data-id="${u.id}" data-name="${escapeHtml(u.name)}">
+                                <span class="dot"></span> ${escapeHtml(u.name)}
+                             </div>`;
+                });
+                chatOnlineBar.innerHTML = html;
+
+                chatOnlineBar.querySelectorAll('.online-user-pill').forEach(pill => {
+                    pill.addEventListener('click', () => {
+                        chatTargetId = pill.getAttribute('data-id');
+                        chatTargetName = pill.getAttribute('data-name');
+                        renderOnlineUsers();
+                        updateChatHeader();
+                        renderChat();
+                        chatInput.focus();
+                    });
+                });
+            }
+
+            chatTargetClear.addEventListener('click', () => {
+                chatTargetId = 'global';
+                chatTargetName = 'Global';
+                renderOnlineUsers();
+                updateChatHeader();
+                renderChat();
+            });
+
+            function addChatMessage(msg, playSound = true) {
+                chatMessages.push(msg);
+                if (chatMessages.length > 300) chatMessages = chatMessages.slice(-300);
+                saveChatHistory();
+                renderChat();
+                
+                // Play sound if it's from someone else
+                if (playSound && msg.sender !== currentUser.key) {
+                    chatSound.play().catch(e => console.log('Audio blocked by browser', e));
+                }
+            }
+
+            function sendChatMessage() {
+                const text = chatInput.value.trim();
+                if (!text && !pendingChatImage) return;
+                
+                const msg = {
+                    id: generateId(),
+                    text: text,
+                    image: pendingChatImage || null,
+                    sender: currentUser.key,
+                    senderName: currentUser.username,
+                    target: chatTargetId, 
+                    createdAt: new Date().toISOString()
+                };
+                addChatMessage(msg, false);
+                chatInput.value = '';
+                pendingChatImage = null;
+                
+                if (broadcastChannel) {
+                    try { broadcastChannel.postMessage({ type: 'chat', msg }); } catch (e) {}
+                }
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                    try { ws.send(JSON.stringify({ type: 'chat', msg })); } catch (e) {}
+                }
+            }
+
+            chatSendBtn.addEventListener('click', sendChatMessage);
+            chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChatMessage(); } });
+
+            // CHAT PHOTO
+            attachChatBtn.addEventListener('click', () => fileInputChat.click());
+            fileInputChat.addEventListener('change', (e) => {
+                if (!e.target.files.length) return;
+                const file = e.target.files[0];
+                fileInputChat.value = '';
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    pendingChatImage = ev.target.result;
+                    showToast('Photo attached. Click Send!');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            function getSavedServers() {
+                try { return JSON.parse(localStorage.getItem(SAVED_SERVERS_KEY)) || []; } catch(e) { return []; }
+            }
+            function addSavedServer(url) {
+                if (!url) return;
+                let servers = getSavedServers();
+                if (!servers.includes(url)) {
+                    servers.push(url);
+                    localStorage.setItem(SAVED_SERVERS_KEY, JSON.stringify(servers));
+                }
+            }
+            function removeSavedServer(url) {
+                let servers = getSavedServers().filter(s => s !== url);
+                localStorage.setItem(SAVED_SERVERS_KEY, JSON.stringify(servers));
+                renderSavedServers();
+            }
+            function renderSavedServers() {
+                const servers = getSavedServers();
+                if (servers.length === 0) {
+                    savedServersList.innerHTML = `<div style="font-size:.7rem;color:var(--text-muted);text-align:center;padding:.4rem;">No saved servers</div>`;
+                    return;
+                }
+                savedServersList.innerHTML = servers.map(s => `
+                    <div class="saved-server-item" data-url="${escapeHtml(s)}">
+                        <span><i class="fas fa-server" style="font-size:.7rem;margin-right:.3rem;color:var(--accent)"></i> ${escapeHtml(s)}</span>
+                        <button class="del-srv" data-url="${escapeHtml(s)}"><i class="fas fa-times"></i></button>
+                    </div>
+                `).join('');
+
+                savedServersList.querySelectorAll('.saved-server-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        if (e.target.closest('.del-srv')) return;
+                        const url = item.getAttribute('data-url');
+                        chatServerUrl.value = url;
+                        savedServersList.classList.remove('show');
+                        connectWebSocket();
+                    });
+                });
+
+                savedServersList.querySelectorAll('.del-srv').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const url = btn.getAttribute('data-url');
+                        removeSavedServer(url);
+                    });
+                });
+            }
+
+            chatSavedServersBtn.addEventListener('click', () => {
+                savedServersList.classList.toggle('show');
+                if (savedServersList.classList.contains('show')) renderSavedServers();
+            });
+
+            function initBroadcastChannel() {
+                if (typeof BroadcastChannel === 'undefined') return;
+                try {
+                    broadcastChannel = new BroadcastChannel('smartListChat');
+                    broadcastChannel.onmessage = (event) => {
+                        const data = event.data;
+                        if (data && data.type === 'chat' && data.msg) {
+                            const msg = data.msg;
+                            if (msg.sender !== currentUser.key && !chatMessages.find(m => m.id === msg.id)) {
+                                addChatMessage(msg, true);
+                            }
+                        }
+                    };
+                } catch (e) { broadcastChannel = null; }
+            }
+
+            function setChatConnectionState(isConnected) {
+                if (isConnected) {
+                    chatStatusDot.className = 'dot online';
+                    chatInputRow.classList.remove('disabled');
+                    chatSendBtn.disabled = false;
+                } else {
+                    chatStatusDot.className = 'dot offline';
+                    chatInputRow.classList.add('disabled');
+                    chatSendBtn.disabled = true;
+                    onlineUsers = [];
+                    renderOnlineUsers();
+                }
+            }
+
+            function connectWebSocket(silentFail = false) {
+                let url = chatServerUrl.value.trim();
+                if (!url) {
+                    if (!silentFail) showToast('Enter a server URL first', true);
+                    return;
+                }
+                if (!url.startsWith('ws://') && !url.startsWith('wss://')) {
+                    url = 'ws://' + url;
+                    chatServerUrl.value = url;
+                }
+                addSavedServer(url);
+                
+                if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+                try {
+                    ws = new WebSocket(url);
+                    ws.onopen = () => {
+                        setChatConnectionState(true);
+                        if (!silentFail) showToast('Chat connected');
+                        try { ws.send(JSON.stringify({ type: 'join', user: currentUser.key, name: currentUser.username })); } catch (e) {}
+                    };
+                    ws.onmessage = (event) => {
+                        try {
+                            const data = JSON.parse(event.data);
+                            if (data && data.type === 'chat' && data.msg) {
+                                const msg = data.msg;
+                                if (msg.sender !== currentUser.key && !chatMessages.find(m => m.id === msg.id)) {
+                                    addChatMessage(msg, true);
+                                }
+                            } else if (data && data.type === 'online') {
+                                onlineUsers = data.users || [];
+                                renderOnlineUsers();
+                            }
+                        } catch (e) {}
+                    };
+                    ws.onclose = () => {
+                        setChatConnectionState(false);
+                    };
+                    ws.onerror = () => {
+                        setChatConnectionState(false);
+                        if (!silentFail) showToast('Chat server unreachable', true);
+                    };
+                } catch (e) {
+                    if (!silentFail) showToast('Invalid WebSocket URL', true);
+                    setChatConnectionState(false);
+                }
+            }
+            function disconnectChat() {
+                if (broadcastChannel) { try { broadcastChannel.close(); } catch (e) {} broadcastChannel = null; }
+                if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+                setChatConnectionState(false);
+            }
+
+            chatConnectBtn.addEventListener('click', () => connectWebSocket(false));
+
+            clearChatBtn.addEventListener('click', () => { clearChatOverlay.classList.add('show'); });
+            clearChatCancelBtn.addEventListener('click', () => { clearChatOverlay.classList.remove('show'); });
+            clearChatConfirmBtn.addEventListener('click', () => {
+                chatMessages = [];
+                saveChatHistory();
+                renderChat();
+                clearChatOverlay.classList.remove('show');
+                showToast('Chat history cleared');
+            });
+
+            function initChat() {
+                loadChatHistory();
+                initBroadcastChannel();
+                updateChatHeader();
+                setChatConnectionState(false); 
+                
+                if (broadcastChannel) setChatConnectionState(true); 
+                
+                renderChat();
+                
+                setTimeout(() => {
+                    if (!chatServerUrl.value.trim()) {
+                        chatServerUrl.value = 'ws://127.0.0.1:9000';
+                    }
+                    connectWebSocket(true); 
+                }, 500);
+            }
+
+            // RENDER
+            function render() {
+                let todos = items.filter(i => i.type === 'todo');
+                if (todoSearchTerm) todos = todos.filter(i => matchesSearch(i, todoSearchTerm));
+                const sortedTodos = sortTodos(todos);
+                if (sortedTodos.length === 0) {
+                    if (todoSearchTerm && items.filter(i => i.type === 'todo').length > 0) {
+                        todoListEl.innerHTML = `<div class="no-results"><i class="fas fa-search"></i> No tasks match "${escapeHtml(todoSearchTerm)}"</div>`;
+                    } else {
+                        todoListEl.innerHTML = `<div class="empty-state"><i class="fas fa-check-circle"></i> no tasks yet. add one!</div>`;
+                    }
+                } else {
+                    todoListEl.innerHTML = sortedTodos.map(renderItemCard).join('');
+                }
+
+                let notes = items.filter(i => i.type === 'note');
+                if (noteSearchTerm) notes = notes.filter(i => matchesSearch(i, noteSearchTerm));
+                const sortedNotes = sortNotes(notes);
+                if (sortedNotes.length === 0) {
+                    if (noteSearchTerm && items.filter(i => i.type === 'note').length > 0) {
+                        noteListEl.innerHTML = `<div class="no-results"><i class="fas fa-search"></i> No notes match "${escapeHtml(noteSearchTerm)}"</div>`;
+                    } else {
+                        noteListEl.innerHTML = `<div class="empty-state"><i class="fas fa-pen"></i> no notes yet. capture a thought.</div>`;
+                    }
+                } else {
+                    noteListEl.innerHTML = sortedNotes.map(renderItemCard).join('');
+                }
+
+                todoSearchClear.style.display = todoSearchTerm ? 'flex' : 'none';
+                noteSearchClear.style.display = noteSearchTerm ? 'flex' : 'none';
+                attachItemEvents();
+                renderWallet();
+            }
+
+            function renderItemCard(item) {
+                const isEditing = editingId === item.id;
+                const isTodo = item.type === 'todo';
+
+                if (isEditing) {
+                    return renderEditCard(item);
+                }
+
+                const checkboxHtml = isTodo ? `
+                    <div class="item-check">
+                        <input type="checkbox" class="todo-checkbox" data-id="${item.id}" ${item.completed ? 'checked' : ''}>
+                    </div>` : '';
+                const imageHtml = item.image ? `
+                    <img src="${item.image}" class="item-image-thumb" alt="attachment" data-id="${item.id}" data-src="${item.image}">` : '';
+                const textClass = (isTodo && item.completed) ? 'item-text completed' : 'item-text';
+                
+                let blinkClass = '';
+                let dateTitle = '';
+                if (item.createdAt) {
+                    dateTitle = `Created: ${new Date(item.createdAt).toLocaleString()}`;
+                    if (isTodo && !item.completed) {
+                        const diffHours = (new Date() - new Date(item.createdAt)) / 3600000;
+                        if (diffHours >= 24) blinkClass = 'blink-alert';
+                    }
+                }
+                
+                const dateHtml = item.createdAt ? `
+                    <span class="item-date ${blinkClass}" title="${dateTitle}">
+                        <i class="far fa-clock"></i> ${formatDate(item.createdAt)} ${blinkClass ? '(Overdue)' : ''}
+                    </span>` : '';
+                    
+                return `
+                    <div class="item-card" data-id="${item.id}">
+                        ${checkboxHtml}
+                        <div class="item-content">
+                            <div class="${textClass}">${escapeHtml(item.text)}</div>
+                            <div class="item-meta">${dateHtml}${imageHtml}</div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="icon-btn edit" data-id="${item.id}" title="Edit"><i class="fas fa-pen"></i></button>
+                            <button class="icon-btn delete" data-id="${item.id}" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>`;
+            }
+
+            function renderEditCard(item) {
+                const preview = editingImage ? `
+                    <div class="edit-attach-preview">
+                        <img src="${editingImage}" alt="preview">
+                        <button class="edit-attach-remove" id="editAttachRemoveBtn" title="Remove photo"><i class="fas fa-times-circle"></i></button>
+                    </div>` : '';
+                return `
+                    <div class="item-card editing" data-id="${item.id}">
+                        <textarea class="edit-textarea" id="editTextarea" placeholder="Edit text…">${escapeHtml(editingText)}</textarea>
+                        <div class="edit-attachment-row">
+                            <button class="edit-attach-btn" id="editAttachBtn">
+                                <i class="fas fa-camera"></i> ${editingImage ? 'Change photo' : 'Add photo'}
+                            </button>
+                            ${preview}
+                        </div>
+                        <div class="edit-actions">
+                            <button class="edit-btn-cancel" id="editCancelBtn"><i class="fas fa-times"></i> Cancel</button>
+                            <button class="edit-btn-save" id="editSaveBtn"><i class="fas fa-check"></i> Save</button>
+                        </div>
+                    </div>`;
+            }
+
+            function attachItemEvents() {
+                document.querySelectorAll('.todo-checkbox').forEach(cb => {
+                    cb.removeEventListener('change', handleCheckboxChange);
+                    cb.addEventListener('change', handleCheckboxChange);
+                });
+                document.querySelectorAll('.icon-btn.delete').forEach(btn => {
+                    btn.removeEventListener('click', handleDeleteClick);
+                    btn.addEventListener('click', handleDeleteClick);
+                });
+                document.querySelectorAll('.icon-btn.edit').forEach(btn => {
+                    btn.removeEventListener('click', handleEditClick);
+                    btn.addEventListener('click', handleEditClick);
+                });
+                document.querySelectorAll('.item-image-thumb').forEach(img => {
+                    img.removeEventListener('click', handleImageClick);
+                    img.addEventListener('click', handleImageClick);
+                });
+
+                const editTextarea = document.getElementById('editTextarea');
+                if (editTextarea) {
+                    editTextarea.addEventListener('input', () => { editingText = editTextarea.value; });
+                    setTimeout(() => {
+                        editTextarea.focus();
+                        editTextarea.setSelectionRange(editTextarea.value.length, editTextarea.value.length);
+                    }, 30);
+                }
+                const editAttachBtn = document.getElementById('editAttachBtn');
+                if (editAttachBtn) editAttachBtn.addEventListener('click', () => fileInputEdit.click());
+                const editAttachRemoveBtn = document.getElementById('editAttachRemoveBtn');
+                if (editAttachRemoveBtn) editAttachRemoveBtn.addEventListener('click', () => {
+                    editingImage = null;
+                    editingImageChanged = true;
+                    render();
+                });
+                const editCancelBtn = document.getElementById('editCancelBtn');
+                if (editCancelBtn) editCancelBtn.addEventListener('click', cancelEdit);
+                const editSaveBtn = document.getElementById('editSaveBtn');
+                if (editSaveBtn) editSaveBtn.addEventListener('click', saveEdit);
+
+                if (editTextarea) {
+                    editTextarea.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
+                        if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); saveEdit(); }
+                    });
+                }
+            }
+
+            function handleCheckboxChange(e) {
+                const id = e.target.getAttribute('data-id');
+                const item = items.find(i => i.id === id);
+                if (!item) return;
+                const wasCompleted = item.completed;
+                item.completed = e.target.checked;
+                (async () => {
+                    if (item.completed && !wasCompleted) { updateFrequencyOnComplete(item); await persistFrequency(); }
+                    await persistItem(item);
+                    render();
+                })();
+            }
+
+            function handleEditClick(e) {
+                const id = e.target.closest('.icon-btn.edit').getAttribute('data-id');
+                const item = items.find(i => i.id === id);
+                if (!item) return;
+                editingId = id;
+                editingText = item.text;
+                editingImage = item.image || null;
+                editingImageChanged = false;
+                render();
+            }
+
+            function cancelEdit() {
+                editingId = null;
+                editingText = '';
+                editingImage = null;
+                editingImageChanged = false;
+                render();
+            }
+
+            async function saveEdit() {
+                if (!editingId) return;
+                const item = items.find(i => i.id === editingId);
+                if (!item) { cancelEdit(); return; }
+                const newText = editingText.trim();
+                if (!newText) { showToast('Text cannot be empty', true); return; }
+                const oldText = item.text;
+                item.text = newText;
+                if (editingImageChanged) item.image = editingImage;
+                item.updatedAt = new Date().toISOString();
+                if (item.type === 'todo' && oldText !== newText) item.learnCount = 0;
+                await persistItem(item);
+                editingId = null;
+                editingText = '';
+                editingImage = null;
+                editingImageChanged = false;
+                render();
+                showToast('Saved');
+            }
+
+            fileInputEdit.addEventListener('change', (e) => {
+                if (!e.target.files.length) return;
+                const file = e.target.files[0];
+                fileInputEdit.value = '';
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    editingImage = ev.target.result;
+                    editingImageChanged = true;
+                    render();
+                };
+                reader.readAsDataURL(file);
+            });
+
+            function openConfirmDialog(id) {
+                const item = items.find(i => i.id === id);
+                if (!item) return;
+                pendingDeleteId = id;
+                confirmItemPreview.textContent = item.text;
+                confirmOverlay.classList.add('show');
+            }
+            function closeConfirmDialog() { pendingDeleteId = null; confirmOverlay.classList.remove('show'); }
+            confirmCancelBtn.addEventListener('click', closeConfirmDialog);
+            confirmOverlay.addEventListener('click', (e) => { if (e.target === confirmOverlay) closeConfirmDialog(); });
+            confirmDeleteBtn.addEventListener('click', async () => {
+                if (!pendingDeleteId) return;
+                const id = pendingDeleteId;
+                closeConfirmDialog();
+                items = items.filter(i => i.id !== id);
+                if (editingId === id) { editingId = null; editingText = ''; editingImage = null; editingImageChanged = false; }
+                await removeItemFromDB(id);
+                render();
+            });
+
+            function handleDeleteClick(e) {
+                const id = e.target.closest('.icon-btn.delete').getAttribute('data-id');
+                openConfirmDialog(id);
+            }
+
+            function handleImageClick(e) {
+                const src = e.target.getAttribute('data-src') || e.target.src;
+                if (src) { modalImage.src = src; resetZoom(); imageModal.classList.add('show'); }
+            }
+            modalCloseBtn.addEventListener('click', () => { imageModal.classList.remove('show'); resetZoom(); });
+            imageModal.addEventListener('click', (e) => { if (e.target === imageModal) { imageModal.classList.remove('show'); resetZoom(); } });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (imageModal.classList.contains('show')) { imageModal.classList.remove('show'); resetZoom(); }
+                    if (confirmOverlay.classList.contains('show')) closeConfirmDialog();
+                    if (importConfirmOverlay.classList.contains('show')) closeImportConfirm();
+                    if (logoutConfirmOverlay.classList.contains('show')) closeLogoutConfirm();
+                    if (changePasswordOverlay.classList.contains('show')) closeChangePassword();
+                    if (dataMenu.classList.contains('show')) closeDataMenu();
+                    if (idList.classList.contains('show')) closeIdList();
+                    if (clearChatOverlay.classList.contains('show')) clearChatOverlay.classList.remove('show');
+                }
+            });
+
+            // SEARCH
+            todoSearchInput.addEventListener('input', (e) => { todoSearchTerm = e.target.value.trim(); render(); });
+            noteSearchInput.addEventListener('input', (e) => { noteSearchTerm = e.target.value.trim(); render(); });
+            todoSearchClear.addEventListener('click', () => { todoSearchInput.value = ''; todoSearchTerm = ''; render(); todoSearchInput.focus(); });
+            noteSearchClear.addEventListener('click', () => { noteSearchInput.value = ''; noteSearchTerm = ''; render(); noteSearchInput.focus(); });
+
+            // ATTACHMENTS
+            function handleFileSelect(file, type) {
+                if (!file || !file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const dataUrl = ev.target.result;
+                    if (type === 'todo') { pendingTodoImage = dataUrl; renderAttachmentPreview('todo', dataUrl); }
+                    else { pendingNoteImage = dataUrl; renderAttachmentPreview('note', dataUrl); }
+                };
+                reader.readAsDataURL(file);
+            }
+            function renderAttachmentPreview(type, dataUrl) {
+                const container = type === 'todo' ? todoAttachmentPreview : noteAttachmentPreview;
+                if (!dataUrl) { container.innerHTML = ''; return; }
+                container.innerHTML = `
+                    <div class="attachment-preview">
+                        <img src="${dataUrl}" alt="preview">
+                        <span>photo attached</span>
+                        <button class="remove-attach" data-type="${type}"><i class="fas fa-times-circle"></i></button>
+                    </div>`;
+                container.querySelector('.remove-attach').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (type === 'todo') pendingTodoImage = null; else pendingNoteImage = null;
+                    container.innerHTML = '';
+                });
+            }
+            attachTodoBtn.addEventListener('click', () => fileInputTodo.click());
+            attachNoteBtn.addEventListener('click', () => fileInputNote.click());
+            fileInputTodo.addEventListener('change', (e) => {
+                if (e.target.files.length) handleFileSelect(e.target.files[0], 'todo');
+                fileInputTodo.value = '';
+            });
+            fileInputNote.addEventListener('change', (e) => {
+                if (e.target.files.length) handleFileSelect(e.target.files[0], 'note');
+                fileInputNote.value = '';
+            });
+
+            // AUTO-GROW
+            function autoGrow(el) {
+                el.style.height = 'auto';
+                el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+            }
+            todoInput.addEventListener('input', () => autoGrow(todoInput));
+            noteInput.addEventListener('input', () => autoGrow(noteInput));
+
+            // ADD ITEMS
+            async function addTodo() {
+                const text = todoInput.value.trim();
+                if (!text) return;
+                const newItem = {
+                    id: generateId(), text, type: 'todo', completed: false,
+                    image: pendingTodoImage || null, learnCount: 0,
+                    createdAt: new Date().toISOString(),
+                    owner: currentUser.key
+                };
+                items.push(newItem);
+                await persistItem(newItem);
+                todoInput.value = '';
+                todoInput.style.height = 'auto';
+                pendingTodoImage = null;
+                todoAttachmentPreview.innerHTML = '';
+                render();
+                todoInput.focus();
+            }
+            async function addNote() {
+                const text = noteInput.value.trim();
+                if (!text) return;
+                const newItem = {
+                    id: generateId(), text, type: 'note', completed: false,
+                    image: pendingNoteImage || null,
+                    createdAt: new Date().toISOString(),
+                    owner: currentUser.key
+                };
+                items.push(newItem);
+                await persistItem(newItem);
+                noteInput.value = '';
+                noteInput.style.height = 'auto';
+                pendingNoteImage = null;
+                noteAttachmentPreview.innerHTML = '';
+                render();
+                noteInput.focus();
+            }
+            addTodoBtn.addEventListener('click', addTodo);
+            addNoteBtn.addEventListener('click', addNote);
+
+            todoInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); addTodo(); }
+            });
+            noteInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); addNote(); }
+            });
+
+            // DATA MENU
+            function openDataMenu() { dataMenu.classList.add('show'); }
+            function closeDataMenu() { dataMenu.classList.remove('show'); }
+            dataMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (dataMenu.classList.contains('show')) closeDataMenu(); else openDataMenu();
+            });
+            dataMenu.addEventListener('click', (e) => { if (e.target === dataMenu) closeDataMenu(); });
+
+            // ID LIST
+            function openIdList() { idList.classList.add('show'); }
+            function closeIdList() { idList.classList.remove('show'); }
+            userBadge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (idList.classList.contains('show')) closeIdList(); else openIdList();
+            });
+            document.addEventListener('click', (e) => {
+                if (!idList.contains(e.target) && !userBadge.contains(e.target)) closeIdList();
+                if (!savedServersList.contains(e.target) && !chatSavedServersBtn.contains(e.target)) {
+                    savedServersList.classList.remove('show');
+                }
+            });
+            idListSignOutBtn.addEventListener('click', () => {
+                closeIdList();
+                logoutConfirmOverlay.classList.add('show');
+            });
+            idListChangePasswordBtn.addEventListener('click', () => {
+                closeIdList();
+                changePasswordOverlay.classList.add('show');
+                changePwError.style.display = 'none';
+                cpCurrentPw.value = ''; cpNewPw.value = ''; cpConfirmPw.value = '';
+                setTimeout(() => cpCurrentPw.focus(), 200);
+            });
+
+            // CHANGE PASSWORD
+            function closeChangePassword() { changePasswordOverlay.classList.remove('show'); }
+            cpCancelBtn.addEventListener('click', closeChangePassword);
+            changePasswordOverlay.addEventListener('click', (e) => { if (e.target === changePasswordOverlay) closeChangePassword(); });
+            cpSaveBtn.addEventListener('click', async () => {
+                changePwError.style.display = 'none';
+                const currentPw = cpCurrentPw.value;
+                const newPw = cpNewPw.value;
+                const confirmPw = cpConfirmPw.value;
+                if (!currentPw) { changePwErrorText.textContent = 'Enter your current password'; changePwError.style.display = 'flex'; return; }
+                if (!newPw || newPw.length < 4) { changePwErrorText.textContent = 'New password must be at least 4 characters'; changePwError.style.display = 'flex'; return; }
+                if (newPw !== confirmPw) { changePwErrorText.textContent = 'New passwords do not match'; changePwError.style.display = 'flex'; return; }
+
+                const user = await dbGet(STORE_USERS, currentUser.key);
+                if (!user) { changePwErrorText.textContent = 'User not found'; changePwError.style.display = 'flex'; return; }
+                const currentHash = await hashPassword(currentPw, user.salt);
+                if (currentHash !== user.hash) { changePwErrorText.textContent = 'Current password is incorrect'; changePwError.style.display = 'flex'; return; }
+
+                const newSalt = generateSalt();
+                const newHash = await hashPassword(newPw, newSalt);
+                await dbPut(STORE_USERS, { ...user, salt: newSalt, hash: newHash });
+                closeChangePassword();
+                showToast('Password changed successfully');
+            });
+            cpNewPw.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); cpConfirmPw.focus(); } });
+            cpConfirmPw.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); cpSaveBtn.click(); } });
+
+            // EXPORT
+            exportBtn.addEventListener('click', () => {
+                closeDataMenu();
+                try {
+                    const exportData = {
+                        app: 'smart-notes-todo-wallet', version: 5,
+                        exportedAt: new Date().toISOString(),
+                        exportedBy: currentUser.username,
+                        items, taskFrequency, walletTransactions
+                    };
+                    const jsonStr = JSON.stringify(exportData, null, 2);
+                    const blob = new Blob([jsonStr], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+                    a.href = url;
+                    a.download = `smart-notes-backup-${timestamp}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    showToast(`Exported ${items.length} item${items.length !== 1 ? 's' : ''} + ${walletTransactions.length} wallet entries`);
+                } catch (err) {
+                    showToast('Export failed: ' + err.message, true);
+                }
+            });
+
+            // IMPORT
+            importBtn.addEventListener('click', () => { closeDataMenu(); fileInputImport.click(); });
+            fileInputImport.addEventListener('change', (e) => {
+                if (!e.target.files.length) return;
+                const file = e.target.files[0];
+                fileInputImport.value = '';
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        validateImportData(parsed);
+                        pendingImportData = parsed;
+                        const count = parsed.items.length;
+                        const walletCount = (parsed.walletTransactions || []).length;
+                        importConfirmMessage.textContent = `This will replace your ${items.length} current item${items.length !== 1 ? 's' : ''} and ${walletTransactions.length} wallet entries with ${count} item${count !== 1 ? 's' : ''} and ${walletCount} wallet entries from the backup. This cannot be undone.`;
+                        importConfirmOverlay.classList.add('show');
+                    } catch (err) {
+                        showToast('Invalid file: ' + err.message, true);
+                    }
+                };
+                reader.onerror = () => showToast('Failed to read file', true);
+                reader.readAsText(file);
+            });
+            function validateImportData(data) {
+                if (!data || typeof data !== 'object') throw new Error('File is empty or invalid');
+                if (!Array.isArray(data.items)) throw new Error('Missing "items" array');
+                if (data.taskFrequency && typeof data.taskFrequency !== 'object') throw new Error('Invalid "taskFrequency"');
+                if (data.walletTransactions && !Array.isArray(data.walletTransactions)) throw new Error('Invalid "walletTransactions"');
+                for (const item of data.items) {
+                    if (!item.id || typeof item.id !== 'string') throw new Error('Item missing id');
+                    if (typeof item.text !== 'string') throw new Error('Item missing text');
+                    if (item.type !== 'todo' && item.type !== 'note') throw new Error('Item has invalid type');
+                }
+                return true;
+            }
+            function closeImportConfirm() { pendingImportData = null; importConfirmOverlay.classList.remove('show'); }
+            importCancelBtn.addEventListener('click', closeImportConfirm);
+            importConfirmOverlay.addEventListener('click', (e) => { if (e.target === importConfirmOverlay) closeImportConfirm(); });
+            importConfirmBtn.addEventListener('click', async () => {
+                if (!pendingImportData) return;
+                const data = pendingImportData;
+                closeImportConfirm();
+                try {
+                    const allItems = await dbGetAll(STORE_ITEMS);
+                    for (const it of allItems) {
+                        if (it.owner === currentUser.key) await dbDelete(STORE_ITEMS, it.id);
+                    }
+                    const allWallet = await dbGetAll(STORE_WALLET);
+                    for (const w of allWallet) {
+                        if (w.owner === currentUser.key) await dbDelete(STORE_WALLET, w.id);
+                    }
+                    for (const item of data.items) {
+                        if (!item.createdAt) item.createdAt = new Date().toISOString();
+                        item.owner = currentUser.key;
+                        await dbPut(STORE_ITEMS, item);
+                    }
+                    const walletTxs = data.walletTransactions || [];
+                    for (const tx of walletTxs) {
+                        if (!tx.id) tx.id = generateId();
+                        if (!tx.createdAt) tx.createdAt = new Date().toISOString();
+                        tx.owner = currentUser.key;
+                        await dbPut(STORE_WALLET, tx);
+                    }
+                    const freq = data.taskFrequency || {};
+                    await dbPut(STORE_META, { key: freqMetaKey(), value: freq });
+                    await loadUserData();
+                    showToast(`Imported ${items.length} items + ${walletTransactions.length} wallet entries`);
+                } catch (err) {
+                    showToast('Import failed: ' + err.message, true);
+                }
+            });
+
+            // LOGOUT
+            function closeLogoutConfirm() { logoutConfirmOverlay.classList.remove('show'); }
+            logoutCancelBtn.addEventListener('click', closeLogoutConfirm);
+            logoutConfirmOverlay.addEventListener('click', (e) => { if (e.target === logoutConfirmOverlay) closeLogoutConfirm(); });
+            logoutConfirmBtn.addEventListener('click', async () => {
+                closeLogoutConfirm();
+                await signOut();
+                showToast('Signed out');
+            });
+
+            // SEED
+            async function seedForUser() {
+                const now = new Date();
+                const t = (mins) => new Date(now.getTime() - mins * 60000).toISOString();
+                const seeded = [
+                    { id: generateId(), text: 'Welcome! Tap me to complete', type: 'todo', completed: false, image: null, learnCount: 0, createdAt: t(5), owner: currentUser.key },
+                    { id: generateId(), text: 'Try the paperclip to add a photo', type: 'todo', completed: false, image: null, learnCount: 0, createdAt: t(10), owner: currentUser.key },
+                    { id: generateId(), text: 'Switch themes in the header ☀️🌙⬜', type: 'note', completed: false, image: null, createdAt: t(2), owner: currentUser.key },
+                ];
+                for (const it of seeded) { items.push(it); await dbPut(STORE_ITEMS, it); }
+                taskFrequency = {};
+                await persistFrequency();
+
+                const seedTx = [
+                    { id: generateId(), description: 'Welcome bonus', amount: 50, type: 'income', createdAt: t(30), owner: currentUser.key },
+                    { id: generateId(), description: 'Coffee', amount: 4.5, type: 'expense', createdAt: t(15), owner: currentUser.key },
+                ];
+                for (const tx of seedTx) { walletTransactions.push(tx); await dbPut(STORE_WALLET, tx); }
+            }
+
+            // INIT
+            async function init() {
+                try {
+                    await openDB();
+                    const savedSession = localStorage.getItem(SESSION_KEY);
+                    if (savedSession) {
+                        try {
+                            const s = JSON.parse(savedSession);
+                            if (s && s.key && s.displayName) {
+                                const user = await dbGet(STORE_USERS, s.key);
+                                if (user) {
+                                    currentUser = { username: s.displayName, key: s.key };
+                                    await loadUserData();
+                                    if (items.length === 0 && walletTransactions.length === 0) await seedForUser();
+                                    initChat();
+                                    showApp();
+                                    return;
+                                } else {
+                                    localStorage.removeItem(SESSION_KEY);
+                                }
+                            }
+                        } catch (err) { localStorage.removeItem(SESSION_KEY); }
+                    }
+                    showAuthScreen();
+                } catch (err) {
+                    console.error('Init error:', err);
+                    loadingOverlay.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Failed to load`;
+                    setTimeout(() => { loadingOverlay.classList.add('hidden'); showAuthScreen(); }, 1000);
+                }
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
